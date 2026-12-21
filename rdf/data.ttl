@@ -1,4 +1,4 @@
-# Données brutes (ÉCHANTILLON À VÉRIFIER : voir README).
+# Données brutes (statuts UICN vérifiés le 2026-12-21 ; points restants : voir README, section « A vérifier »).
 # Volontairement creuses en rdf:type : gouvernorats, statuts, habitats, menaces, organisme,
 # plusieurs espèces et aires n'ont PAS de type explicite -> c'est l'inférence RDFS qui les type.
 # Statuts UICN = évaluations mondiales (espèce entière), pas des statuts "Tunisie".
@@ -19,6 +19,7 @@ ex:NT rdfs:label "Quasi menacée"@fr ;         ex:iucnCode "NT" .
 ex:VU rdfs:label "Vulnérable"@fr ;            ex:iucnCode "VU" .
 ex:EN rdfs:label "En danger"@fr ;             ex:iucnCode "EN" .
 ex:CR rdfs:label "En danger critique"@fr ;    ex:iucnCode "CR" .
+ex:DD rdfs:label "Données insuffisantes"@fr ;  ex:iucnCode "DD" .
 
 # ---------- HABITATS (sans type) ----------
 ex:Wetland    rdfs:label "Zone humide"@fr .
@@ -73,22 +74,22 @@ ex:Boukornine a ex:NationalPark ;
     ex:hasHabitat ex:Forest, ex:Mountain ; ex:managedBy ex:DGF .
 ex:Chambi a ex:NationalPark ;
     rdfs:label "Parc national du Chambi"@fr ; ex:locatedIn ex:Kasserine ;
-    ex:establishedYear 1980 ; ex:areaHa 6723 ; geo:lat 35.19 ; geo:long 8.68 ;
+    ex:establishedYear 1980 ; geo:lat 35.19 ; geo:long 8.68 ;
     ex:hasHabitat ex:Forest, ex:Mountain ; ex:managedBy ex:DGF .
 ex:BouHedma a ex:NationalPark ;
     rdfs:label "Parc national de Bou Hedma"@fr ; ex:locatedIn ex:SidiBouzid ;
-    ex:establishedYear 1980 ; ex:areaHa 16488 ; geo:lat 34.50 ; geo:long 9.80 ;
+    ex:establishedYear 1980 ; geo:lat 34.50 ; geo:long 9.80 ;
     ex:hasHabitat ex:AridSteppe ; ex:managedBy ex:DGF .
 # Sans type explicite : ProtectedArea déduit via le domaine de locatedIn
 ex:SidiToui rdfs:label "Parc national de Sidi Toui"@fr ; ex:locatedIn ex:Medenine ;
-    ex:establishedYear 1991 ; ex:areaHa 6315 ;
+    ex:establishedYear 1991 ;
     ex:hasHabitat ex:AridSteppe ; ex:managedBy ex:DGF .
 ex:Zembra a ex:NationalPark ;
     rdfs:label "Parc national de Zembra et Zembretta"@fr ; ex:locatedIn ex:Nabeul ;
     ex:establishedYear 1977 ; geo:lat 37.12 ; geo:long 10.81 ;
     ex:hasHabitat ex:Marine ; ex:managedBy ex:DGF .
 ex:Feija rdfs:label "Parc national de Feija"@fr ; ex:locatedIn ex:Jendouba ;
-    ex:establishedYear 1990 ; ex:areaHa 2632 ; geo:lat 36.50 ; geo:long 8.65 ;
+    ex:establishedYear 1990 ; geo:lat 36.50 ; geo:long 8.65 ;
     ex:hasHabitat ex:Forest ; ex:managedBy ex:DGF .
 ex:IlesKuriat a ex:RamsarSite ;
     rdfs:label "Îles Kuriat"@fr ; ex:locatedIn ex:Monastir ;
@@ -116,7 +117,7 @@ ex:GazelleCuvier a ex:Mammal ; rdfs:label "Gazelle de Cuvier"@fr ; ex:scientific
     ex:threatenedBy ex:HabitatLoss, ex:Poaching ; ex:occursIn ex:Chambi .
 ex:MoufflonManchettes a ex:Mammal ; rdfs:label "Mouflon à manchettes"@fr ; ex:scientificName "Ammotragus lervia" ;
     ex:hasStatus ex:VU ; ex:livesIn ex:Mountain ;
-    ex:threatenedBy ex:Poaching, ex:Overgrazing ; ex:breedsIn ex:Chambi .
+    ex:threatenedBy ex:Poaching, ex:Overgrazing .
 # Sans type explicite (Species déduit via le domaine de hasStatus)
 ex:Fennec rdfs:label "Fennec"@fr ; ex:scientificName "Vulpes zerda" ;
     ex:hasStatus ex:LC ; ex:livesIn ex:Desert .
@@ -135,8 +136,7 @@ ex:ErismatureTeteBlanche a ex:Bird ; rdfs:label "Érismature à tête blanche"@f
 ex:FuligulePaillette a ex:Bird ; rdfs:label "Fuligule nyroca"@fr ; ex:scientificName "Aythya nyroca" ;
     ex:hasStatus ex:NT ; ex:livesIn ex:Wetland ; ex:threatenedBy ex:HabitatLoss ; ex:wintersIn ex:Ichkeul .
 ex:FlamantRose a ex:Bird ; rdfs:label "Flamant rose"@fr ; ex:scientificName "Phoenicopterus roseus" ;
-    ex:hasStatus ex:LC ; ex:livesIn ex:Wetland, ex:SaltLake ;
-    ex:wintersIn ex:Chikly ; ex:occursIn ex:ChottElDjerid .
+    ex:hasStatus ex:LC ; ex:livesIn ex:Wetland, ex:SaltLake .
 ex:PuffinScopoli a ex:Bird ; rdfs:label "Puffin de Scopoli"@fr ; ex:scientificName "Calonectris diomedea" ;
     ex:hasStatus ex:LC ; ex:livesIn ex:Marine ; ex:breedsIn ex:Zembra .
 ex:Autruche a ex:Bird ; rdfs:label "Autruche d'Afrique"@fr ; ex:scientificName "Struthio camelus" ;
@@ -151,14 +151,14 @@ ex:OieCendree rdfs:label "Oie cendrée"@fr ; ex:scientificName "Anser anser" ;
 ex:TaleveSultane rdfs:label "Talève sultane"@fr ; ex:scientificName "Porphyrio porphyrio" ;
     ex:hasStatus ex:LC ; ex:livesIn ex:Wetland ; ex:breedsIn ex:Ichkeul .
 ex:PerdrixGambra rdfs:label "Perdrix gambra"@fr ; ex:scientificName "Alectoris barbara" ;
-    ex:hasStatus ex:LC ; ex:livesIn ex:Mountain, ex:Forest ; ex:breedsIn ex:Boukornine .
+    ex:hasStatus ex:LC ; ex:livesIn ex:Mountain, ex:Forest .
 
 # ---------- ESPÈCES : REPTILES ----------
 ex:TortueCaouanne a ex:Reptile ; rdfs:label "Tortue caouanne"@fr ; ex:scientificName "Caretta caretta" ;
     ex:hasStatus ex:VU ; ex:livesIn ex:Marine ;
     ex:threatenedBy ex:Bycatch, ex:HabitatLoss ; ex:breedsIn ex:IlesKuriat .
 ex:TortueVerte a ex:Reptile ; rdfs:label "Tortue verte"@fr ; ex:scientificName "Chelonia mydas" ;
-    ex:hasStatus ex:EN ; ex:livesIn ex:Marine ; ex:threatenedBy ex:Bycatch .
+    ex:hasStatus ex:LC ; ex:livesIn ex:Marine ; ex:threatenedBy ex:Bycatch .
 ex:TortueMauresque rdfs:label "Tortue mauresque"@fr ; ex:scientificName "Testudo graeca" ;
     ex:hasStatus ex:VU ; ex:livesIn ex:Forest ; ex:threatenedBy ex:HabitatLoss, ex:Poaching .
 ex:VaranDesert rdfs:label "Varan du désert"@fr ; ex:scientificName "Varanus griseus" ;
@@ -170,7 +170,7 @@ ex:PinAlep a ex:Tree ; rdfs:label "Pin d'Alep"@fr ; ex:scientificName "Pinus hal
 ex:ChenelLiege a ex:Tree ; rdfs:label "Chêne-liège"@fr ; ex:scientificName "Quercus suber" ;
     ex:hasStatus ex:LC ; ex:livesIn ex:Forest ; ex:threatenedBy ex:ClimateChange ; ex:occursIn ex:Feija .
 ex:ChenZeen a ex:Plant ; rdfs:label "Chêne zéen"@fr ; ex:scientificName "Quercus canariensis" ;
-    ex:hasStatus ex:LC ; ex:livesIn ex:Forest ; ex:occursIn ex:Feija .
+    ex:hasStatus ex:DD ; ex:livesIn ex:Forest ; ex:occursIn ex:Feija .
 ex:AcaciaRaddiana a ex:Tree ; rdfs:label "Acacia raddiana"@fr ; ex:scientificName "Acacia tortilis subsp. raddiana" ;
     ex:hasStatus ex:LC ; ex:livesIn ex:AridSteppe ;
     ex:threatenedBy ex:Overgrazing, ex:ClimateChange ; ex:occursIn ex:BouHedma .

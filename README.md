@@ -4,7 +4,7 @@ Binôme BDBI3 / BDIA3 (Polytech Intl). RDF, RDFS, SPARQL, inférence « maison �
 
 ## 1. Résumé
 
-Un petit graphe de connaissances sur la biodiversité tunisienne : **30 espèces** (mammifères, oiseaux, reptiles, flore) avec leur statut UICN, **10 aires protégées** (parcs nationaux, sites Ramsar, réserve), **11 gouvernorats**, 6 régions, 7 habitats, 6 menaces. Le graphe brut compte **467 triplets** ; après inférence **609** (+142).
+Un petit graphe de connaissances sur la biodiversité tunisienne : **30 espèces** (mammifères, oiseaux, reptiles, flore) avec leur statut UICN, **10 aires protégées** (parcs nationaux, sites Ramsar, réserve), **11 gouvernorats**, 6 régions, 7 habitats, 6 menaces. Le graphe brut compte **461 triplets** ; après inférence **600** (+139). Les statuts UICN ont été vérifiés le 21/12/2026 (voir section 12).
 
 **Déclaration d'usage de l'IA** : le code a été généré avec l'aide de Claude Code (IA générative), puis relu et testé. Il est volontairement simple et commenté. Chaque membre du binôme doit pouvoir expliquer chaque fichier.
 
@@ -52,15 +52,15 @@ Implémentées à la main en SPARQL UPDATE dans `inference.py` (aucun raisonneur
 
 | Règle | Principe | Exemple concret | Triplets (seule) | Dans la chaîne |
 |---|---|---|---:|---:|
-| R1 subPropertyOf | `s p o` et `p ⊑ q` donne `s q o` | `SarcelleMarbree wintersIn Ichkeul` donne `… occursIn Ichkeul` | 10 | 10 |
-| R2 domain | `s p o` et domaine de `p` = C donne `s a C` | `Fennec hasStatus LC` donne `Fennec a Species` | 62 | 62 |
-| R3 range | `s p o` et portée de `p` = C donne `o a C` | `Chambi locatedIn Kasserine` donne `Kasserine a Governorate` | 47 | 26 |
+| R1 subPropertyOf | `s p o` et `p ⊑ q` donne `s q o` | `SarcelleMarbree wintersIn Ichkeul` donne `… occursIn Ichkeul` | 7 | 7 |
+| R2 domain | `s p o` et domaine de `p` = C donne `s a C` | `Fennec hasStatus LC` donne `Fennec a Species` | 63 | 63 |
+| R3 range | `s p o` et portée de `p` = C donne `o a C` | `Chambi locatedIn Kasserine` donne `Kasserine a Governorate` | 46 | 26 |
 | R4 subClassOf | `x a C` et `C ⊑+ D` donne `x a D` | `Addax a Mammal` donne `Addax a Animal` et `a Species` | 60 | 30 |
-| R5 personnalisée | statut CR, EN ou VU donne `ThreatenedSpecies` | `Addax hasStatus CR` donne `Addax a ThreatenedSpecies` | 14 | 14 |
+| R5 personnalisée | statut CR, EN ou VU donne `ThreatenedSpecies` | `Addax hasStatus CR` donne `Addax a ThreatenedSpecies` | 13 | 13 |
 
 « Seule » = règle appliquée une fois sur le graphe brut ; « chaîne » = apport lors du calcul complet. Détail des requêtes sans / avec inférence : [docs/inference_report.md](docs/inference_report.md).
 
-Extrait (sans → avec) : Q3 animaux 0 → 15 ; Q4 aires 0 → 10 ; Q5 aires à ≥ 3 espèces 4 → 5 ; Q8 multi-jointure 0 → 4 ; Q9 ASK faux → vrai ; Q10 CONSTRUCT 0 → 11 ; Q11 menacées sans aire 10 → 6.
+Extrait (sans → avec) : Q3 animaux 0 → 15 ; Q4 aires 0 → 10 ; Q5 aires à ≥ 3 espèces 4 → 5 ; Q8 multi-jointure 0 → 4 ; Q9 ASK faux → vrai ; Q10 CONSTRUCT 0 → 10 ; Q11 menacées sans aire 9 → 6.
 
 ## 6. Interface web
 
@@ -85,7 +85,7 @@ Tous les endpoints sont en GET, renvoient du JSON (clés triées) et acceptent `
 | `/` | | l'interface web |
 | `/api` | | liste des endpoints |
 | `/api/meta` | | options des filtres et compteurs |
-| `/api/species` | `group`, `status` (CR/EN/VU/NT/LC), `area`, `governorate` | espèces filtrées (groupe, statut, aires) |
+| `/api/species` | `group`, `status` (CR/EN/VU/NT/LC/DD), `area`, `governorate` | espèces filtrées (groupe, statut, aires) |
 | `/api/entities/<id>` | | fiche : types, propriétés, liens entrants, `triples` marqués `explicit` / `inferred` + règle |
 | `/api/areas` | `governorate` | aires : lat, long, type, gouvernorats, nombre d'espèces |
 | `/api/species-by-status` | | espèces regroupées par statut UICN |
@@ -126,21 +126,52 @@ API (pour le jury technique) : `/api/species?group=Animal` (15) puis `/api/speci
 - **Limites de RDFS face à OWL ?** RDFS n'a ni disjonction, ni cardinalités, ni équivalences, ni propriétés inverses, symétriques ou transitives, ni classes définies par restriction. `domain` et `range` déduisent des types, ils ne valident rien. Pour « espèce menacée » il nous a fallu une règle personnalisée (R5). Enfin RDFS est en monde ouvert : « aucune aire connue » (Q11) ne veut pas dire « aucune aire ».
 - **Pourquoi `Fennec` n'est-il pas un `Animal` ?** Il n'a pas de classe feuille déclarée : l'inférence en fait une `Species` (domaine de `hasStatus`) mais ne peut pas deviner qu'il est un `Mammal`. C'est pourquoi Q3 donne 15 et non 24.
 
-## 11. Hypothèses et points à vérifier par les étudiants
+## 11. Hypothèses et limites
 
-**Les données sont un « échantillon à vérifier » :** elles ont été écrites de mémoire, sans recherche web, et aucune source n'a été consultée. Aucune statistique n'a été inventée ; toute valeur douteuse est signalée ci-dessous.
+Les statuts UICN ont été vérifiés par recherche web le 21/12/2026 (section 12). Aucune statistique n'a été inventée.
 
-Hypothèses de modélisation :
 - Les statuts UICN sont des évaluations **mondiales** de l'espèce, pas des statuts propres à la Tunisie. Exemple : l'autruche (`LC`) est notée au niveau espèce, la sous-espèce nord-africaine est plus menacée.
-- Les liens espèce / aire (`occursIn`, `breedsIn`, `wintersIn`) sont indicatifs. `occursIn` sert aussi pour des espèces réintroduites.
+- Les liens espèce / aire (`occursIn`, `breedsIn`, `wintersIn`) sont indicatifs. `occursIn` sert aussi pour des espèces réintroduites. Les liens non confirmés ont été retirés (perdrix gambra à Boukornine, mouflon à manchettes au Chambi, flamant rose à Chikly et au Chott el Djérid).
 - Les menaces par espèce sont génériques (grandes catégories).
 - Données creuses en `rdf:type` par choix pédagogique (gouvernorats, statuts, habitats, menaces, organisme, 3 aires (Sidi Toui, Feija, Chikly) et 9 espèces sans type).
+- Seules les superficies confirmées par au moins une source officielle sont conservées (Ichkeul 12 600 ha, Boukornine 1 939 ha). Les autres aires n'ont pas de `areaHa` (démontre `OPTIONAL`).
+- Le serveur traite les requêtes une par une (verrou) car l'analyseur SPARQL de rdflib n'est pas thread-safe ; le contour de la carte est dessiné à la main (schématique) ; `/api/inference/compare` ignore `?inference` (il compare toujours les deux graphes).
 
-À vérifier (source : UICN Red List, Ramsar Sites Information Service, DGF) :
-- Statuts UICN : oryx algazelle (`EN` depuis la réévaluation de 2023), érismature à tête blanche (`EN`), phoque moine (`VU`), vautour percnoptère (`EN`), posidonie (`LC`), chêne zéen (`LC`).
-- Présence de chaque espèce dans chaque aire, surtout : gazelle de Cuvier au Chambi, perdrix gambra à Boukornine, flamant rose à Chikly et au Chott el Djérid, addax / oryx / gazelle dorcas / autruche à Bou Hedma et Sidi Toui.
-- Aires : années de création, superficies (`areaHa`), coordonnées (approximatives), statut de « réserve naturelle » de Chikly, statut Ramsar des Îles Kuriat et du Chott el Djérid, gouvernorat de Bou Hedma (Sidi Bouzid), gestionnaire DGF pour tous les parcs.
-- Rattachement des gouvernorats aux six régions de développement.
-- Zembra, les Îles Kuriat, le Chott el Djérid et Chikly n'ont pas de superficie ou de gestionnaire saisis (volontaire : démontre `OPTIONAL`).
+## 12. Sources et vérifications
 
-Autres décisions : le serveur traite les requêtes une par une (verrou) car l'analyseur SPARQL de rdflib n'est pas thread-safe ; le contour de la carte est dessiné à la main (schématique) ; Graphviz a été utilisé en version portable pour le rendu du schéma ; `/api/inference/compare` ignore `?inference` (il compare toujours les deux graphes) ; `slides.pptx` est rendu en images avec PowerPoint pour vérifier l'absence de débordement.
+Statuts appliqués (évaluations mondiales UICN, vérifiées le 21/12/2026) :
+
+| Espèce | Statut | Source |
+|---|---|---|
+| Oryx algazelle (*Oryx dammah*) | EN (reclassé de « Éteint à l'état sauvage », déc. 2023) | https://iucn.org/node/40397 ; https://saharaconservation.org/scimitar-horned-oryx ; https://www.zsl.org/news-and-events/news/oryx-downlisted-conservation-success |
+| Phoque moine (*Monachus monachus*) | VU (reclassé de EN, juin 2023) | https://www.mmc.gov/priority-topics/species-of-concern/mediterranean-monk-seal/ ; https://doaj.org/article/e4d0f476a0894fc5a230cd45b33b8073 |
+| Vautour percnoptère (*Neophron percnopterus*) | EN | https://datazone.birdlife.org/species/factsheet/egyptian-vulture-neophron-percnopterus |
+| Posidonie (*Posidonia oceanica*) | LC | https://en.wikipedia.org/wiki/Posidonia_oceanica |
+| Chêne zéen (*Quercus canariensis*) | DD (évaluation 2017) | https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:295904-1 ; https://www.iucnredlist.org/species/78809256/78809271 |
+| Tortue verte (*Chelonia mydas*) | **LC** (corrigé : était EN ; reclassée en octobre 2025) | https://news.mongabay.com/short-article/2025/10/green-turtle-rebounds-moving-from-endangered-to-least-concern/ ; https://www.oceanicsociety.org/news-and-announcements/green-sea-turtle-status-improvement-2025/ |
+| Érismature à tête blanche (*Oxyura leucocephala*) | EN (conservé, fiche BirdLife) | https://en.wikipedia.org/wiki/White-headed_duck (citant BirdLife) ; statut EN demandé par l'équipe |
+| Addax | CR | https://www.cms.int/species/addax-nasomaculatus ; https://en.wikipedia.org/wiki/Addax |
+| Gazelle dorcas | VU | https://www.cms.int/species/gazella-dorcas |
+| Gazelle leptocère | EN | https://complete.bioone.org/journals/mammalian-species/volume-55/issue-1032 |
+| Mouflon à manchettes | VU | https://www.cms.int/es/taxonomy/term/5688 |
+| Outarde houbara | VU | https://datazone.birdlife.org/species/factsheet/african-houbara-chlamydotis-undulata |
+| Fuligule nyroca | NT | https://datazone.birdlife.org/species/factsheet/ferruginous-duck-aythya-nyroca |
+| Flamant rose | LC | https://datazone.birdlife.org/species/factsheet/greater-flamingo-phoenicopterus-roseus |
+| Tortue caouanne | VU | https://iucn-mtsg.org/updates/2015-loggerhead-redlist-assessments |
+| Tortue mauresque | VU (évaluation mondiale de 1996) | https://iucn-tftsg.org/?p=9291 |
+| Puffin de Scopoli, talève sultane, autruche, fennec, varan, perdrix gambra, oie cendrée, pin d'Alep, chêne-liège, acacia, genévrier de Phénicie | LC | pages Wikipedia (infobox UICN 3.1) des espèces correspondantes |
+| Superficie Ichkeul (12 600 ha) | | https://rsis.ramsar.org/ris/213 |
+| Superficie Boukornine (1 939 ha) | | https://en.wikipedia.org/wiki/Boukornine_National_Park |
+
+Note sur l'érismature : l'infobox Wikipedia cite une évaluation BirdLife 2026 qui donnerait **VU**. Nous gardons EN (fiche BirdLife) ; **une mise à jour 2026 peut donner VU : à vérifier sur iucnredlist.org avant la soutenance.**
+
+### A vérifier
+
+- **Gazelle de Cuvier** (`EN` conservé) : sources contradictoires (CMS : EN ; Wikipedia, évaluation UICN 2016 : VU).
+- **Sarcelle marbrée** (`VU` conservé) : la fiche BirdLife actuelle pourrait indiquer NT (non confirmé, page inaccessible).
+- **Cerf de Barbarie** (`LC`) : c'est une sous-espèce de *Cervus elaphus* ; aucune évaluation propre confirmée.
+- **Tortue mauresque** : évaluation mondiale ancienne (1996), statut VU non révisé.
+- **Posidonie, autruche, fennec, oie cendrée, chêne-liège** : LC lu sur Wikipédia seulement (pas sur iucnredlist.org).
+- **Superficies** : retirées pour Chambi (6 723 ha), Bou Hedma (16 488 ha), Sidi Toui (6 315 ha) et Feija (2 632 ha), car les sources donnent des valeurs différentes ou une seule source. Années de création à confirmer (Chambi 1977 ou 1980 ; Sidi Toui 1991 ou 1993 ; Feija ; Zembra).
+- **Liens espèce / aire** conservés mais non confirmés par source écrite : addax, oryx, gazelle dorcas et autruche à Bou Hedma et Sidi Toui (réintroductions) ; gazelle de Cuvier au Chambi ; cerf de Barbarie, chêne-liège et chêne zéen à Feija ; pin d'Alep et genévrier au Chambi et à Boukornine.
+- Coordonnées (approximatives), statut Ramsar des Îles Kuriat (non trouvé), gestionnaire DGF, rattachement des gouvernorats aux régions, statut « réserve naturelle » de Chikly.

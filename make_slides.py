@@ -78,7 +78,7 @@ for i, (v, lab) in enumerate(kpis):
     x, y = 0.5 + (i % 2) * 3.7, 2.6 + (i // 2) * 1.9
     text(s, x, y, 3.4, 1.6, [(str(v), True, 44), (lab, False, 20)], size=20, color=GREEN, fill=LIGHT)
 text(s, 8.2, 1.3, 4.7, 0.5, ["Contenu de la base"], size=24, bold=True, color=GREEN)
-text(s, 8.2, 1.9, 4.7, 2.2, [f"{n_regions} régions, 5 statuts UICN, 7 habitats, 6 menaces.",
+text(s, 8.2, 1.9, 4.7, 2.2, [f"{n_regions} régions, 6 catégories UICN, 7 habitats, 6 menaces.",
                              "Mammifères, oiseaux, reptiles, arbres et plantes.",
                              "Données volontairement creuses en rdf:type pour montrer l'effet de l'inférence."], size=19)
 text(s, 8.2, 4.5, 4.7, 2.5, [("Déclaration d'usage de l'IA", True),

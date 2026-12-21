@@ -22,7 +22,7 @@ PREFIX geo: <http://www.w3.org/2003/01/geo/wgs84_pos#>
 """
 ID_RE = re.compile(r"^[A-Za-z][A-Za-z0-9_]{1,59}$")          # identifiant local (ex: Ichkeul)
 QUERY_ID_RE = re.compile(r"^q[0-9]{2}_[a-z0-9_]{1,50}$")     # identifiant de requête (ex: q03_animaux)
-STATUS_ORDER = ["CR", "EN", "VU", "NT", "LC"]
+STATUS_ORDER = ["CR", "EN", "VU", "NT", "LC", "DD"]
 GROUP_PRIORITY = ["Mammal", "Bird", "Reptile", "Tree", "Plant", "Animal", "Species"]   # type affiché sur une carte
 AREA_TYPES = ["NationalPark", "NatureReserve", "RamsarSite"]
 

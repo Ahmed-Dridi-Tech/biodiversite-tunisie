@@ -22,6 +22,9 @@ ex:Bizerte a ex:Governorate,
 ex:BouHedma a ex:Place,
         ex:ProtectedArea .
 
+ex:Boukornine a ex:Place,
+        ex:ProtectedArea .
+
 ex:Bycatch a ex:Threat .
 
 ex:CR a ex:ConservationStatus .
@@ -32,15 +35,23 @@ ex:CentreOuest a ex:Place .
 
 ex:CerfBerberie a ex:Species .
 
+ex:Chambi a ex:Place,
+        ex:ProtectedArea .
+
 ex:ChenZeen a ex:Species .
 
 ex:ChenelLiege a ex:Plant,
         ex:Species .
 
+ex:Chikly a ex:Place,
+        ex:ProtectedArea .
+
 ex:ChottElDjerid a ex:Place,
         ex:ProtectedArea .
 
 ex:ClimateChange a ex:Threat .
+
+ex:DD a ex:ConservationStatus .
 
 ex:DGF a ex:Organization,
         foaf:Organization .
@@ -60,8 +71,7 @@ ex:Feija a ex:Place,
 ex:Fennec a ex:Species .
 
 ex:FlamantRose a ex:Animal,
-        ex:Species ;
-    ex:occursIn ex:Chikly .
+        ex:Species .
 
 ex:Forest a ex:Habitat .
 
@@ -107,8 +117,7 @@ ex:Monastir a ex:Governorate,
 
 ex:MoufflonManchettes a ex:Animal,
         ex:Species,
-        ex:ThreatenedSpecies ;
-    ex:occursIn ex:Chambi .
+        ex:ThreatenedSpecies .
 
 ex:Mountain a ex:Habitat .
 
@@ -133,8 +142,7 @@ ex:OutardeHoubara a ex:Species,
 
 ex:Overgrazing a ex:Threat .
 
-ex:PerdrixGambra a ex:Species ;
-    ex:occursIn ex:Boukornine .
+ex:PerdrixGambra a ex:Species .
 
 ex:PhoqueMoine a ex:Species,
         ex:ThreatenedSpecies .
@@ -181,8 +189,7 @@ ex:TortueMauresque a ex:Species,
         ex:ThreatenedSpecies .
 
 ex:TortueVerte a ex:Animal,
-        ex:Species,
-        ex:ThreatenedSpecies .
+        ex:Species .
 
 ex:Tozeur a ex:Governorate,
         ex:Place .
@@ -201,15 +208,6 @@ ex:VautourPercnoptere a ex:Animal,
         ex:ThreatenedSpecies .
 
 ex:Wetland a ex:Habitat .
-
-ex:Boukornine a ex:Place,
-        ex:ProtectedArea .
-
-ex:Chambi a ex:Place,
-        ex:ProtectedArea .
-
-ex:Chikly a ex:Place,
-        ex:ProtectedArea .
 
 ex:IlesKuriat a ex:Place,
         ex:ProtectedArea .

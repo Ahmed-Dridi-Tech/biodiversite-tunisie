@@ -58,7 +58,7 @@ button.chip { color: var(--link); cursor: pointer; }
 /* Badges de statut UICN : couleur ET texte (palette Okabe-Ito, contraste >= 4,5:1) */
 .badge { display: inline-block; font-weight: 700; font-size: .9rem; padding: 2px 10px; border-radius: 6px; border: 2px solid #1b1b1b; }
 .s-CR { background: #B33A00; color: #fff; } .s-EN { background: #E69F00; color: #000; }
-.s-VU { background: #F0E442; color: #000; } .s-NT { background: #56B4E9; color: #000; } .s-LC { background: #009E73; color: #000; }
+.s-VU { background: #F0E442; color: #000; } .s-NT { background: #56B4E9; color: #000; } .s-LC { background: #009E73; color: #000; } .s-DD { background: #999999; color: #000; }
 
 /* Origine d'un triplet : explicite (trait plein) / inféré (tirets) */
 .org { display: inline-block; font-size: .85rem; font-weight: 700; padding: 1px 8px; border-radius: 6px; white-space: nowrap; }

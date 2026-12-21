@@ -59,8 +59,8 @@ check("405 POST sur /", "/", 405, method="post")
 
 # ---- nouveaux endpoints ----
 check("meta : options et compteurs", "/api/meta", test=lambda d: d["counts"]["species"] == 30 and d["counts"]["areas"] == 10
-      and d["counts"]["governorates"] == 11 and d["counts"]["triples_added"] == 142
-      and "Mammal" in [g["id"] for g in d["groups"]] and [x["code"] for x in d["statuses"]] == ["CR", "EN", "VU", "NT", "LC"])
+      and d["counts"]["governorates"] == 11 and d["counts"]["triples_added"] == 139
+      and "Mammal" in [g["id"] for g in d["groups"]] and [x["code"] for x in d["statuses"]] == ["CR", "EN", "VU", "NT", "LC", "DD"])
 check("meta : listes pleines même sans inférence", "/api/meta?inference=false", test=lambda d: len(d["areas"]) == 10)
 check("espèces : groupe, statut et aires de chaque carte", "/api/species?status=CR",
       test=lambda d: d["results"][0]["group"]["id"] == "Mammal" and d["results"][0]["status_label"] == "En danger critique"
@@ -83,9 +83,9 @@ check("liste des requêtes préparées", "/api/queries", test=lambda d: d["count
 check("exécution q03 avec inférence", "/api/queries/q03_animaux/run", test=lambda d: d["count"] == 15 and d["counts"] == {"with_inference": 15, "without_inference": 0})
 check("exécution q03 sans inférence", "/api/queries/q03_animaux/run?inference=false", test=lambda d: d["count"] == 0 and d["rows"] == [])
 check("exécution q09 (ASK)", "/api/queries/q09_ask_menacee_ramsar/run", test=lambda d: d["type"] == "ASK" and d["rows"] == [["oui"]])
-check("exécution q10 (CONSTRUCT)", "/api/queries/q10_construct_gouvernorats/run", test=lambda d: d["columns"] == ["sujet", "propriété", "objet"] and d["count"] == 11)
+check("exécution q10 (CONSTRUCT)", "/api/queries/q10_construct_gouvernorats/run", test=lambda d: d["columns"] == ["sujet", "propriété", "objet"] and d["count"] == 10)
 check("règles : 5 règles avec exemples et comptages", "/api/rules", test=lambda d: [r["id"] for r in d["results"]] == ["R1", "R2", "R3", "R4", "R5"]
-      and [r["added_alone"] for r in d["results"]] == [10, 62, 47, 60, 14]
+      and [r["added_alone"] for r in d["results"]] == [7, 63, 46, 60, 13]
       and all(len(r["triples"]) == r["added_in_chain"] and r["example"]["premise"] for r in d["results"]))
 check("comparaison : titres présents", "/api/inference/compare", test=lambda d: all(r["title"] for r in d["results"]))
 
