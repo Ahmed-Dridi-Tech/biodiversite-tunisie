@@ -1,0 +1,17 @@
+# Q8 (multi-jointure, 7 motifs) - Espèces menacées des zones humides : leur menace, l'aire, le gouvernorat et la région.
+# SANS inférence : 0 ou peu de lignes (occursIn explicite rare) ; AVEC : R1 (sous-propriétés).
+PREFIX ex:   <http://example.org/biodiv#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX geo:  <http://www.w3.org/2003/01/geo/wgs84_pos#>
+SELECT ?espece ?menace ?aire ?gouvernorat ?region
+WHERE {
+  ?e ex:hasStatus ?st ; ex:livesIn ex:Wetland ; ex:threatenedBy ?m ; ex:occursIn ?a ; rdfs:label ?espece .
+  ?st ex:iucnCode ?code .
+  FILTER (?code IN ("CR", "EN", "VU"))
+  ?m rdfs:label ?menace .
+  ?a ex:locatedIn ?g ; rdfs:label ?aire .
+  ?g ex:partOf ?r ; rdfs:label ?gouvernorat .
+  ?r rdfs:label ?region .
+}
+ORDER BY ?espece ?menace

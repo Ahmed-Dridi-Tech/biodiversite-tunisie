@@ -1,0 +1,14 @@
+# Q4 (OPTIONAL) - Lister les aires protégées avec leur gestionnaire et leur superficie, si connus.
+# Les aires sans gestionnaire/superficie restent listées (OPTIONAL).
+# SANS inférence : seules les aires typées explicitement apparaissent ; AVEC : R2 type les autres.
+PREFIX ex:   <http://example.org/biodiv#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX geo:  <http://www.w3.org/2003/01/geo/wgs84_pos#>
+SELECT ?aire ?gestionnaire ?superficie_ha
+WHERE {
+  ?a a ex:ProtectedArea ; rdfs:label ?aire .
+  OPTIONAL { ?a ex:managedBy ?g . ?g rdfs:label ?gestionnaire . }
+  OPTIONAL { ?a ex:areaHa ?superficie_ha . }
+}
+ORDER BY ?aire

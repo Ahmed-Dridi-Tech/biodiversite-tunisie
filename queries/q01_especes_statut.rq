@@ -1,0 +1,14 @@
+# Q1 (SELECT simple) - Quel est le statut UICN de chaque espèce de notre base ?
+# Difficulté : facile. Même résultat avec ou sans inférence (aucune règle nécessaire).
+PREFIX ex:   <http://example.org/biodiv#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX geo:  <http://www.w3.org/2003/01/geo/wgs84_pos#>
+SELECT ?espece ?nom_scientifique ?code
+WHERE {
+  ?e ex:hasStatus ?st ;
+     rdfs:label ?espece ;
+     ex:scientificName ?nom_scientifique .
+  ?st ex:iucnCode ?code .
+}
+ORDER BY ?code ?espece

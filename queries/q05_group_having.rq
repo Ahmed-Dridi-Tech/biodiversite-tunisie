@@ -1,0 +1,14 @@
+# Q5 (GROUP BY / HAVING / COUNT) - Quelles aires accueillent au moins 3 espèces ? (classement)
+# SANS inférence : seules les occursIn explicites comptent ; AVEC : R1 ajoute breedsIn/wintersIn.
+PREFIX ex:   <http://example.org/biodiv#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX geo:  <http://www.w3.org/2003/01/geo/wgs84_pos#>
+SELECT ?aire (COUNT(DISTINCT ?e) AS ?nb_especes)
+WHERE {
+  ?e ex:occursIn ?a .
+  ?a rdfs:label ?aire .
+}
+GROUP BY ?aire
+HAVING (COUNT(DISTINCT ?e) >= 3)
+ORDER BY DESC(?nb_especes) ?aire

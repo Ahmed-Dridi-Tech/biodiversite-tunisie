@@ -1,0 +1,76 @@
+# Vocabulaire RDFS : Biodiversité et aires protégées de Tunisie
+# Préfixe ex: = notre vocabulaire ; on réutilise rdfs, foaf, dcterms et WGS84 (geo:).
+@prefix ex:      <http://example.org/biodiv#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix foaf:    <http://xmlns.com/foaf/0.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix geo:     <http://www.w3.org/2003/01/geo/wgs84_pos#> .
+
+<http://example.org/biodiv> dcterms:title "Biodiversité et aires protégées de Tunisie (vocabulaire RDFS)"@fr ;
+    dcterms:creator "Binôme Web Sémantique - BDBI3/BDIA3" .
+
+# ---------- CLASSES ----------
+# Taxonomie : Species > Animal/Plant > Mammal/Bird/Reptile/Tree
+ex:Species  a rdfs:Class ; rdfs:label "Espèce"@fr ; rdfs:comment "Une espèce vivante (faune ou flore)."@fr .
+ex:Animal   a rdfs:Class ; rdfs:subClassOf ex:Species ; rdfs:label "Animal"@fr .
+ex:Plant    a rdfs:Class ; rdfs:subClassOf ex:Species ; rdfs:label "Plante"@fr .
+ex:Mammal   a rdfs:Class ; rdfs:subClassOf ex:Animal ; rdfs:label "Mammifère"@fr .
+ex:Bird     a rdfs:Class ; rdfs:subClassOf ex:Animal ; rdfs:label "Oiseau"@fr .
+ex:Reptile  a rdfs:Class ; rdfs:subClassOf ex:Animal ; rdfs:label "Reptile"@fr .
+ex:Tree     a rdfs:Class ; rdfs:subClassOf ex:Plant ; rdfs:label "Arbre"@fr .
+# Classe personnalisée alimentée par la règle d'inférence R5
+ex:ThreatenedSpecies a rdfs:Class ; rdfs:subClassOf ex:Species ;
+    rdfs:label "Espèce menacée"@fr ; rdfs:comment "Statut UICN CR, EN ou VU (déduit par la règle R5)."@fr .
+
+# Lieux : Place > Governorate / Region / ProtectedArea > NationalPark/NatureReserve/RamsarSite
+ex:Place          a rdfs:Class ; rdfs:label "Lieu"@fr .
+ex:Governorate    a rdfs:Class ; rdfs:subClassOf ex:Place ; rdfs:label "Gouvernorat"@fr .
+ex:Region         a rdfs:Class ; rdfs:subClassOf ex:Place ; rdfs:label "Région"@fr .
+ex:ProtectedArea  a rdfs:Class ; rdfs:subClassOf ex:Place ; rdfs:label "Aire protégée"@fr .
+ex:NationalPark   a rdfs:Class ; rdfs:subClassOf ex:ProtectedArea ; rdfs:label "Parc national"@fr .
+ex:NatureReserve  a rdfs:Class ; rdfs:subClassOf ex:ProtectedArea ; rdfs:label "Réserve naturelle"@fr .
+ex:RamsarSite     a rdfs:Class ; rdfs:subClassOf ex:ProtectedArea ; rdfs:label "Site Ramsar (zone humide)"@fr .
+
+ex:Habitat            a rdfs:Class ; rdfs:label "Habitat"@fr .
+ex:Threat             a rdfs:Class ; rdfs:label "Menace"@fr .
+ex:ConservationStatus a rdfs:Class ; rdfs:label "Statut de conservation (UICN)"@fr .
+# Réutilisation de FOAF : notre Organisation est une sous-classe de foaf:Organization
+ex:Organization a rdfs:Class ; rdfs:subClassOf foaf:Organization ; rdfs:label "Organisme gestionnaire"@fr .
+
+# ---------- PROPRIÉTÉS (objet) ----------
+ex:occursIn a rdf:Property ; rdfs:label "est présente dans"@fr ;
+    rdfs:domain ex:Species ; rdfs:range ex:ProtectedArea .
+# Sous-propriétés : toute espèce qui se reproduit/hiverne dans une aire y "est présente"
+ex:breedsIn  a rdf:Property ; rdfs:subPropertyOf ex:occursIn ; rdfs:label "se reproduit dans"@fr ;
+    rdfs:domain ex:Species ; rdfs:range ex:ProtectedArea .
+ex:wintersIn a rdf:Property ; rdfs:subPropertyOf ex:occursIn ; rdfs:label "hiverne dans"@fr ;
+    rdfs:domain ex:Species ; rdfs:range ex:ProtectedArea .
+
+ex:locatedIn a rdf:Property ; rdfs:label "est située dans"@fr ;
+    rdfs:domain ex:ProtectedArea ; rdfs:range ex:Governorate .
+ex:partOf a rdf:Property ; rdfs:label "fait partie de"@fr ;
+    rdfs:domain ex:Place ; rdfs:range ex:Place .
+ex:hasStatus a rdf:Property ; rdfs:label "a pour statut"@fr ;
+    rdfs:domain ex:Species ; rdfs:range ex:ConservationStatus .
+ex:livesIn a rdf:Property ; rdfs:label "vit dans l'habitat"@fr ;
+    rdfs:domain ex:Species ; rdfs:range ex:Habitat .
+ex:threatenedBy a rdf:Property ; rdfs:label "est menacée par"@fr ;
+    rdfs:domain ex:Species ; rdfs:range ex:Threat .
+ex:hasHabitat a rdf:Property ; rdfs:label "comporte l'habitat"@fr ;
+    rdfs:domain ex:ProtectedArea ; rdfs:range ex:Habitat .
+ex:managedBy a rdf:Property ; rdfs:label "est gérée par"@fr ;
+    rdfs:domain ex:ProtectedArea ; rdfs:range ex:Organization .
+
+# ---------- PROPRIÉTÉS (littéraux) ----------
+ex:scientificName a rdf:Property ; rdfs:label "nom scientifique"@fr ;
+    rdfs:domain ex:Species ; rdfs:range xsd:string .
+ex:areaHa a rdf:Property ; rdfs:label "superficie (ha)"@fr ;
+    rdfs:domain ex:ProtectedArea ; rdfs:range xsd:decimal .
+ex:establishedYear a rdf:Property ; rdfs:label "année de création"@fr ;
+    rdfs:domain ex:ProtectedArea ; rdfs:range xsd:integer .
+ex:iucnCode a rdf:Property ; rdfs:label "code UICN"@fr ;
+    rdfs:domain ex:ConservationStatus ; rdfs:range xsd:string .
+
+# Coordonnées : on réutilise directement geo:lat et geo:long (WGS84) sur les aires protégées.

@@ -1,0 +1,13 @@
+# Q7 (property path subClassOf* + GROUP BY) - Combien d'espèces par niveau de la taxonomie ?
+# rdfs:subClassOf* parcourt Species > Animal > Mammal... Les COMPTAGES changent avec l'inférence.
+PREFIX ex:   <http://example.org/biodiv#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX geo:  <http://www.w3.org/2003/01/geo/wgs84_pos#>
+SELECT ?classe (COUNT(DISTINCT ?e) AS ?nb_especes)
+WHERE {
+  ?c rdfs:subClassOf* ex:Species ; rdfs:label ?classe .
+  OPTIONAL { ?e a ?c . }
+}
+GROUP BY ?classe
+ORDER BY DESC(?nb_especes) ?classe

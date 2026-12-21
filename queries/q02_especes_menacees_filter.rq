@@ -1,0 +1,13 @@
+# Q2 (FILTER) - Quelles espèces sont menacées (CR, EN ou VU) ?
+# Difficulté : facile. Même résultat avec ou sans inférence.
+PREFIX ex:   <http://example.org/biodiv#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX geo:  <http://www.w3.org/2003/01/geo/wgs84_pos#>
+SELECT ?espece ?code
+WHERE {
+  ?e ex:hasStatus ?st ; rdfs:label ?espece .
+  ?st ex:iucnCode ?code .
+  FILTER (?code IN ("CR", "EN", "VU"))
+}
+ORDER BY ?code ?espece

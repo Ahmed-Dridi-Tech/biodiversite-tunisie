@@ -1,0 +1,11 @@
+# Q10 (CONSTRUCT) - Construire un nouveau graphe : gouvernorat -> espèces menacées qu'il abrite.
+# SANS inférence : graphe vide ; AVEC : R5 + R1.
+PREFIX ex:   <http://example.org/biodiv#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX geo:  <http://www.w3.org/2003/01/geo/wgs84_pos#>
+CONSTRUCT { ?g ex:hostsThreatenedSpecies ?e . }
+WHERE {
+  ?e a ex:ThreatenedSpecies ; ex:occursIn ?a .
+  ?a ex:locatedIn ?g .
+}

@@ -1,0 +1,222 @@
+@prefix ex: <http://example.org/biodiv#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+
+ex:AcaciaRaddiana a ex:Plant,
+        ex:Species .
+
+ex:Addax a ex:Animal,
+        ex:Species,
+        ex:ThreatenedSpecies .
+
+ex:AridSteppe a ex:Habitat .
+
+ex:Autruche a ex:Animal,
+        ex:Species .
+
+ex:BenArous a ex:Governorate,
+        ex:Place .
+
+ex:Bizerte a ex:Governorate,
+        ex:Place .
+
+ex:BouHedma a ex:Place,
+        ex:ProtectedArea .
+
+ex:Bycatch a ex:Threat .
+
+ex:CR a ex:ConservationStatus .
+
+ex:CentreEst a ex:Place .
+
+ex:CentreOuest a ex:Place .
+
+ex:CerfBerberie a ex:Species .
+
+ex:ChenZeen a ex:Species .
+
+ex:ChenelLiege a ex:Plant,
+        ex:Species .
+
+ex:ChottElDjerid a ex:Place,
+        ex:ProtectedArea .
+
+ex:ClimateChange a ex:Threat .
+
+ex:DGF a ex:Organization,
+        foaf:Organization .
+
+ex:Desert a ex:Habitat .
+
+ex:EN a ex:ConservationStatus .
+
+ex:ErismatureTeteBlanche a ex:Animal,
+        ex:Species,
+        ex:ThreatenedSpecies ;
+    ex:occursIn ex:Ichkeul .
+
+ex:Feija a ex:Place,
+        ex:ProtectedArea .
+
+ex:Fennec a ex:Species .
+
+ex:FlamantRose a ex:Animal,
+        ex:Species ;
+    ex:occursIn ex:Chikly .
+
+ex:Forest a ex:Habitat .
+
+ex:FuligulePaillette a ex:Animal,
+        ex:Species ;
+    ex:occursIn ex:Ichkeul .
+
+ex:GazelleCuvier a ex:Animal,
+        ex:Species,
+        ex:ThreatenedSpecies .
+
+ex:GazelleDorcas a ex:Animal,
+        ex:Species,
+        ex:ThreatenedSpecies .
+
+ex:GazelleLeptocere a ex:Animal,
+        ex:Species,
+        ex:ThreatenedSpecies .
+
+ex:GenevrierPhenicie a ex:Plant,
+        ex:Species .
+
+ex:HabitatLoss a ex:Threat .
+
+ex:Jendouba a ex:Governorate,
+        ex:Place .
+
+ex:Kasserine a ex:Governorate,
+        ex:Place .
+
+ex:Kebili a ex:Governorate,
+        ex:Place .
+
+ex:LC a ex:ConservationStatus .
+
+ex:Marine a ex:Habitat .
+
+ex:Medenine a ex:Governorate,
+        ex:Place .
+
+ex:Monastir a ex:Governorate,
+        ex:Place .
+
+ex:MoufflonManchettes a ex:Animal,
+        ex:Species,
+        ex:ThreatenedSpecies ;
+    ex:occursIn ex:Chambi .
+
+ex:Mountain a ex:Habitat .
+
+ex:NT a ex:ConservationStatus .
+
+ex:Nabeul a ex:Governorate,
+        ex:Place .
+
+ex:NordEst a ex:Place .
+
+ex:NordOuest a ex:Place .
+
+ex:OieCendree a ex:Species ;
+    ex:occursIn ex:Ichkeul .
+
+ex:OryxAlgazelle a ex:Animal,
+        ex:Species,
+        ex:ThreatenedSpecies .
+
+ex:OutardeHoubara a ex:Species,
+        ex:ThreatenedSpecies .
+
+ex:Overgrazing a ex:Threat .
+
+ex:PerdrixGambra a ex:Species ;
+    ex:occursIn ex:Boukornine .
+
+ex:PhoqueMoine a ex:Species,
+        ex:ThreatenedSpecies .
+
+ex:PinAlep a ex:Plant,
+        ex:Species .
+
+ex:Poaching a ex:Threat .
+
+ex:Pollution a ex:Threat .
+
+ex:Posidonie a ex:Species .
+
+ex:PuffinScopoli a ex:Animal,
+        ex:Species ;
+    ex:occursIn ex:Zembra .
+
+ex:SaltLake a ex:Habitat .
+
+ex:SarcelleMarbree a ex:Animal,
+        ex:Species,
+        ex:ThreatenedSpecies ;
+    ex:occursIn ex:Ichkeul .
+
+ex:SidiBouzid a ex:Governorate,
+        ex:Place .
+
+ex:SidiToui a ex:Place,
+        ex:ProtectedArea .
+
+ex:SudEst a ex:Place .
+
+ex:SudOuest a ex:Place .
+
+ex:TaleveSultane a ex:Species ;
+    ex:occursIn ex:Ichkeul .
+
+ex:TortueCaouanne a ex:Animal,
+        ex:Species,
+        ex:ThreatenedSpecies ;
+    ex:occursIn ex:IlesKuriat .
+
+ex:TortueMauresque a ex:Species,
+        ex:ThreatenedSpecies .
+
+ex:TortueVerte a ex:Animal,
+        ex:Species,
+        ex:ThreatenedSpecies .
+
+ex:Tozeur a ex:Governorate,
+        ex:Place .
+
+ex:Tunis a ex:Governorate,
+        ex:Place .
+
+ex:Tunisie a ex:Place .
+
+ex:VU a ex:ConservationStatus .
+
+ex:VaranDesert a ex:Species .
+
+ex:VautourPercnoptere a ex:Animal,
+        ex:Species,
+        ex:ThreatenedSpecies .
+
+ex:Wetland a ex:Habitat .
+
+ex:Boukornine a ex:Place,
+        ex:ProtectedArea .
+
+ex:Chambi a ex:Place,
+        ex:ProtectedArea .
+
+ex:Chikly a ex:Place,
+        ex:ProtectedArea .
+
+ex:IlesKuriat a ex:Place,
+        ex:ProtectedArea .
+
+ex:Zembra a ex:Place,
+        ex:ProtectedArea .
+
+ex:Ichkeul a ex:Place,
+        ex:ProtectedArea .
+

@@ -1,0 +1,13 @@
+# Q6 (property path partOf+) - Dans quelle région se trouve chaque aire (gouvernorat -> région -> Tunisie) ?
+# Le chemin ex:partOf+ remonte la hiérarchie sans connaître la profondeur. Même résultat avec/sans inférence.
+PREFIX ex:   <http://example.org/biodiv#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX geo:  <http://www.w3.org/2003/01/geo/wgs84_pos#>
+SELECT ?aire ?gouvernorat ?region
+WHERE {
+  ?a ex:locatedIn ?g ; rdfs:label ?aire .
+  ?g rdfs:label ?gouvernorat ; ex:partOf+ ?r .
+  ?r a ex:Region ; rdfs:label ?region .
+}
+ORDER BY ?region ?aire

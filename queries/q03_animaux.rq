@@ -1,0 +1,12 @@
+# Q3 (classe de haut niveau) - Quels sont tous les animaux de la base ?
+# SANS inférence : 0 résultat (personne n'est typé ex:Animal, seulement Mammal/Bird/Reptile).
+# AVEC inférence : règle R4 (subClassOf) -> mammifères, oiseaux et reptiles remontent en Animal.
+PREFIX ex:   <http://example.org/biodiv#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX geo:  <http://www.w3.org/2003/01/geo/wgs84_pos#>
+SELECT ?animal
+WHERE {
+  ?e a ex:Animal ; rdfs:label ?animal .
+}
+ORDER BY ?animal

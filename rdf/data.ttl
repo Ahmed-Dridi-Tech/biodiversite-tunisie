@@ -1,0 +1,180 @@
+# Données brutes (ÉCHANTILLON À VÉRIFIER : voir README).
+# Volontairement creuses en rdf:type : gouvernorats, statuts, habitats, menaces, organisme,
+# plusieurs espèces et aires n'ont PAS de type explicite -> c'est l'inférence RDFS qui les type.
+# Statuts UICN = évaluations mondiales (espèce entière), pas des statuts "Tunisie".
+@prefix ex:      <http://example.org/biodiv#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix foaf:    <http://xmlns.com/foaf/0.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix geo:     <http://www.w3.org/2003/01/geo/wgs84_pos#> .
+
+ex:Jeu_Biodiv dcterms:description "Échantillon pédagogique à vérifier (UICN, Ramsar, DGF)."@fr ;
+    dcterms:created "2026-12-21"^^xsd:date .
+
+# ---------- STATUTS UICN (aucun type explicite -> ConservationStatus par rdfs:range) ----------
+ex:LC rdfs:label "Préoccupation mineure"@fr ; ex:iucnCode "LC" .
+ex:NT rdfs:label "Quasi menacée"@fr ;         ex:iucnCode "NT" .
+ex:VU rdfs:label "Vulnérable"@fr ;            ex:iucnCode "VU" .
+ex:EN rdfs:label "En danger"@fr ;             ex:iucnCode "EN" .
+ex:CR rdfs:label "En danger critique"@fr ;    ex:iucnCode "CR" .
+
+# ---------- HABITATS (sans type) ----------
+ex:Wetland    rdfs:label "Zone humide"@fr .
+ex:Forest     rdfs:label "Forêt et maquis"@fr .
+ex:AridSteppe rdfs:label "Steppe aride"@fr .
+ex:Desert     rdfs:label "Désert saharien"@fr .
+ex:Mountain   rdfs:label "Montagne"@fr .
+ex:Marine     rdfs:label "Milieu marin et îles"@fr .
+ex:SaltLake   rdfs:label "Chott (lac salé)"@fr .
+
+# ---------- MENACES (sans type) ----------
+ex:HabitatLoss  rdfs:label "Perte et fragmentation de l'habitat"@fr .
+ex:Poaching     rdfs:label "Braconnage et chasse"@fr .
+ex:Overgrazing  rdfs:label "Surpâturage"@fr .
+ex:Bycatch      rdfs:label "Captures accidentelles (pêche)"@fr .
+ex:ClimateChange rdfs:label "Changement climatique"@fr .
+ex:Pollution    rdfs:label "Pollution et empoisonnement"@fr .
+
+# ---------- ORGANISME (sans type) ----------
+ex:DGF foaf:name "Direction Générale des Forêts" ; rdfs:label "DGF"@fr .
+
+# ---------- LIEUX : pays, régions, gouvernorats ----------
+ex:Tunisie rdfs:label "Tunisie"@fr .                       # type déduit par rdfs:range de partOf
+ex:NordEst     a ex:Region ; rdfs:label "Nord-Est"@fr ;     ex:partOf ex:Tunisie .
+ex:NordOuest   a ex:Region ; rdfs:label "Nord-Ouest"@fr ;   ex:partOf ex:Tunisie .
+ex:CentreEst   a ex:Region ; rdfs:label "Centre-Est"@fr ;   ex:partOf ex:Tunisie .
+ex:CentreOuest a ex:Region ; rdfs:label "Centre-Ouest"@fr ; ex:partOf ex:Tunisie .
+ex:SudEst      a ex:Region ; rdfs:label "Sud-Est"@fr ;      ex:partOf ex:Tunisie .
+ex:SudOuest    a ex:Region ; rdfs:label "Sud-Ouest"@fr ;    ex:partOf ex:Tunisie .
+
+# Gouvernorats : aucun rdf:type (déduit par rdfs:range de locatedIn)
+ex:Tunis      rdfs:label "Tunis"@fr ;       ex:partOf ex:NordEst .
+ex:BenArous   rdfs:label "Ben Arous"@fr ;   ex:partOf ex:NordEst .
+ex:Nabeul     rdfs:label "Nabeul"@fr ;      ex:partOf ex:NordEst .
+ex:Bizerte    rdfs:label "Bizerte"@fr ;     ex:partOf ex:NordEst .
+ex:Jendouba   rdfs:label "Jendouba"@fr ;    ex:partOf ex:NordOuest .
+ex:Monastir   rdfs:label "Monastir"@fr ;    ex:partOf ex:CentreEst .
+ex:Kasserine  rdfs:label "Kasserine"@fr ;   ex:partOf ex:CentreOuest .
+ex:SidiBouzid rdfs:label "Sidi Bouzid"@fr ; ex:partOf ex:CentreOuest .
+ex:Medenine   rdfs:label "Médenine"@fr ;    ex:partOf ex:SudEst .
+ex:Tozeur     rdfs:label "Tozeur"@fr ;      ex:partOf ex:SudOuest .
+ex:Kebili     rdfs:label "Kébili"@fr ;      ex:partOf ex:SudOuest .
+
+# ---------- AIRES PROTÉGÉES (coordonnées approximatives, à vérifier) ----------
+ex:Ichkeul a ex:NationalPark, ex:RamsarSite ;
+    rdfs:label "Parc national de l'Ichkeul"@fr ; ex:locatedIn ex:Bizerte ;
+    ex:establishedYear 1980 ; ex:areaHa 12600 ; geo:lat 37.15 ; geo:long 9.67 ;
+    ex:hasHabitat ex:Wetland, ex:Mountain ; ex:managedBy ex:DGF .
+ex:Boukornine a ex:NationalPark ;
+    rdfs:label "Parc national de Boukornine"@fr ; ex:locatedIn ex:BenArous ;
+    ex:establishedYear 1987 ; ex:areaHa 1939 ; geo:lat 36.67 ; geo:long 10.33 ;
+    ex:hasHabitat ex:Forest, ex:Mountain ; ex:managedBy ex:DGF .
+ex:Chambi a ex:NationalPark ;
+    rdfs:label "Parc national du Chambi"@fr ; ex:locatedIn ex:Kasserine ;
+    ex:establishedYear 1980 ; ex:areaHa 6723 ; geo:lat 35.19 ; geo:long 8.68 ;
+    ex:hasHabitat ex:Forest, ex:Mountain ; ex:managedBy ex:DGF .
+ex:BouHedma a ex:NationalPark ;
+    rdfs:label "Parc national de Bou Hedma"@fr ; ex:locatedIn ex:SidiBouzid ;
+    ex:establishedYear 1980 ; ex:areaHa 16488 ; geo:lat 34.50 ; geo:long 9.80 ;
+    ex:hasHabitat ex:AridSteppe ; ex:managedBy ex:DGF .
+# Sans type explicite : ProtectedArea déduit via le domaine de locatedIn
+ex:SidiToui rdfs:label "Parc national de Sidi Toui"@fr ; ex:locatedIn ex:Medenine ;
+    ex:establishedYear 1991 ; ex:areaHa 6315 ;
+    ex:hasHabitat ex:AridSteppe ; ex:managedBy ex:DGF .
+ex:Zembra a ex:NationalPark ;
+    rdfs:label "Parc national de Zembra et Zembretta"@fr ; ex:locatedIn ex:Nabeul ;
+    ex:establishedYear 1977 ; geo:lat 37.12 ; geo:long 10.81 ;
+    ex:hasHabitat ex:Marine ; ex:managedBy ex:DGF .
+ex:Feija rdfs:label "Parc national de Feija"@fr ; ex:locatedIn ex:Jendouba ;
+    ex:establishedYear 1990 ; ex:areaHa 2632 ; geo:lat 36.50 ; geo:long 8.65 ;
+    ex:hasHabitat ex:Forest ; ex:managedBy ex:DGF .
+ex:IlesKuriat a ex:RamsarSite ;
+    rdfs:label "Îles Kuriat"@fr ; ex:locatedIn ex:Monastir ;
+    geo:lat 35.78 ; geo:long 11.03 ; ex:hasHabitat ex:Marine .
+ex:ChottElDjerid a ex:RamsarSite ;
+    rdfs:label "Chott el Djérid"@fr ; ex:locatedIn ex:Tozeur, ex:Kebili ;
+    geo:lat 33.70 ; geo:long 8.40 ; ex:hasHabitat ex:SaltLake .
+ex:Chikly rdfs:label "Réserve naturelle de l'île de Chikly"@fr ; ex:locatedIn ex:Tunis ;
+    geo:lat 36.81 ; geo:long 10.22 ; ex:hasHabitat ex:Wetland .
+
+# ---------- ESPÈCES : MAMMIFÈRES ----------
+ex:Addax a ex:Mammal ; rdfs:label "Addax"@fr ; ex:scientificName "Addax nasomaculatus" ;
+    ex:hasStatus ex:CR ; ex:livesIn ex:Desert, ex:AridSteppe ;
+    ex:threatenedBy ex:Poaching, ex:HabitatLoss ; ex:occursIn ex:BouHedma, ex:SidiToui .
+ex:OryxAlgazelle a ex:Mammal ; rdfs:label "Oryx algazelle"@fr ; ex:scientificName "Oryx dammah" ;
+    ex:hasStatus ex:EN ; ex:livesIn ex:AridSteppe ;
+    ex:threatenedBy ex:Poaching, ex:HabitatLoss ; ex:occursIn ex:BouHedma, ex:SidiToui .
+ex:GazelleDorcas a ex:Mammal ; rdfs:label "Gazelle dorcas"@fr ; ex:scientificName "Gazella dorcas" ;
+    ex:hasStatus ex:VU ; ex:livesIn ex:AridSteppe, ex:Desert ;
+    ex:threatenedBy ex:Poaching, ex:HabitatLoss ; ex:occursIn ex:BouHedma, ex:SidiToui .
+ex:GazelleLeptocere a ex:Mammal ; rdfs:label "Gazelle leptocère"@fr ; ex:scientificName "Gazella leptoceros" ;
+    ex:hasStatus ex:EN ; ex:livesIn ex:Desert ; ex:threatenedBy ex:Poaching, ex:HabitatLoss .
+ex:GazelleCuvier a ex:Mammal ; rdfs:label "Gazelle de Cuvier"@fr ; ex:scientificName "Gazella cuvieri" ;
+    ex:hasStatus ex:EN ; ex:livesIn ex:Mountain ;
+    ex:threatenedBy ex:HabitatLoss, ex:Poaching ; ex:occursIn ex:Chambi .
+ex:MoufflonManchettes a ex:Mammal ; rdfs:label "Mouflon à manchettes"@fr ; ex:scientificName "Ammotragus lervia" ;
+    ex:hasStatus ex:VU ; ex:livesIn ex:Mountain ;
+    ex:threatenedBy ex:Poaching, ex:Overgrazing ; ex:breedsIn ex:Chambi .
+# Sans type explicite (Species déduit via le domaine de hasStatus)
+ex:Fennec rdfs:label "Fennec"@fr ; ex:scientificName "Vulpes zerda" ;
+    ex:hasStatus ex:LC ; ex:livesIn ex:Desert .
+ex:CerfBerberie rdfs:label "Cerf de Barbarie"@fr ; ex:scientificName "Cervus elaphus barbarus" ;
+    ex:hasStatus ex:LC ; ex:livesIn ex:Forest ; ex:threatenedBy ex:Poaching ; ex:occursIn ex:Feija .
+ex:PhoqueMoine rdfs:label "Phoque moine de Méditerranée"@fr ; ex:scientificName "Monachus monachus" ;
+    ex:hasStatus ex:VU ; ex:livesIn ex:Marine ; ex:threatenedBy ex:Bycatch .
+
+# ---------- ESPÈCES : OISEAUX ----------
+ex:SarcelleMarbree a ex:Bird ; rdfs:label "Sarcelle marbrée"@fr ; ex:scientificName "Marmaronetta angustirostris" ;
+    ex:hasStatus ex:VU ; ex:livesIn ex:Wetland ;
+    ex:threatenedBy ex:HabitatLoss, ex:Poaching ; ex:wintersIn ex:Ichkeul .
+ex:ErismatureTeteBlanche a ex:Bird ; rdfs:label "Érismature à tête blanche"@fr ; ex:scientificName "Oxyura leucocephala" ;
+    ex:hasStatus ex:EN ; ex:livesIn ex:Wetland ;
+    ex:threatenedBy ex:HabitatLoss, ex:Poaching ; ex:wintersIn ex:Ichkeul .
+ex:FuligulePaillette a ex:Bird ; rdfs:label "Fuligule nyroca"@fr ; ex:scientificName "Aythya nyroca" ;
+    ex:hasStatus ex:NT ; ex:livesIn ex:Wetland ; ex:threatenedBy ex:HabitatLoss ; ex:wintersIn ex:Ichkeul .
+ex:FlamantRose a ex:Bird ; rdfs:label "Flamant rose"@fr ; ex:scientificName "Phoenicopterus roseus" ;
+    ex:hasStatus ex:LC ; ex:livesIn ex:Wetland, ex:SaltLake ;
+    ex:wintersIn ex:Chikly ; ex:occursIn ex:ChottElDjerid .
+ex:PuffinScopoli a ex:Bird ; rdfs:label "Puffin de Scopoli"@fr ; ex:scientificName "Calonectris diomedea" ;
+    ex:hasStatus ex:LC ; ex:livesIn ex:Marine ; ex:breedsIn ex:Zembra .
+ex:Autruche a ex:Bird ; rdfs:label "Autruche d'Afrique"@fr ; ex:scientificName "Struthio camelus" ;
+    ex:hasStatus ex:LC ; ex:livesIn ex:AridSteppe ; ex:occursIn ex:BouHedma, ex:SidiToui .
+ex:VautourPercnoptere a ex:Bird ; rdfs:label "Vautour percnoptère"@fr ; ex:scientificName "Neophron percnopterus" ;
+    ex:hasStatus ex:EN ; ex:livesIn ex:Mountain ; ex:threatenedBy ex:Pollution .
+# Sans type explicite
+ex:OutardeHoubara rdfs:label "Outarde houbara"@fr ; ex:scientificName "Chlamydotis undulata" ;
+    ex:hasStatus ex:VU ; ex:livesIn ex:Desert, ex:AridSteppe ; ex:threatenedBy ex:Poaching, ex:HabitatLoss .
+ex:OieCendree rdfs:label "Oie cendrée"@fr ; ex:scientificName "Anser anser" ;
+    ex:hasStatus ex:LC ; ex:livesIn ex:Wetland ; ex:wintersIn ex:Ichkeul .
+ex:TaleveSultane rdfs:label "Talève sultane"@fr ; ex:scientificName "Porphyrio porphyrio" ;
+    ex:hasStatus ex:LC ; ex:livesIn ex:Wetland ; ex:breedsIn ex:Ichkeul .
+ex:PerdrixGambra rdfs:label "Perdrix gambra"@fr ; ex:scientificName "Alectoris barbara" ;
+    ex:hasStatus ex:LC ; ex:livesIn ex:Mountain, ex:Forest ; ex:breedsIn ex:Boukornine .
+
+# ---------- ESPÈCES : REPTILES ----------
+ex:TortueCaouanne a ex:Reptile ; rdfs:label "Tortue caouanne"@fr ; ex:scientificName "Caretta caretta" ;
+    ex:hasStatus ex:VU ; ex:livesIn ex:Marine ;
+    ex:threatenedBy ex:Bycatch, ex:HabitatLoss ; ex:breedsIn ex:IlesKuriat .
+ex:TortueVerte a ex:Reptile ; rdfs:label "Tortue verte"@fr ; ex:scientificName "Chelonia mydas" ;
+    ex:hasStatus ex:EN ; ex:livesIn ex:Marine ; ex:threatenedBy ex:Bycatch .
+ex:TortueMauresque rdfs:label "Tortue mauresque"@fr ; ex:scientificName "Testudo graeca" ;
+    ex:hasStatus ex:VU ; ex:livesIn ex:Forest ; ex:threatenedBy ex:HabitatLoss, ex:Poaching .
+ex:VaranDesert rdfs:label "Varan du désert"@fr ; ex:scientificName "Varanus griseus" ;
+    ex:hasStatus ex:LC ; ex:livesIn ex:Desert .
+
+# ---------- ESPÈCES : FLORE ----------
+ex:PinAlep a ex:Tree ; rdfs:label "Pin d'Alep"@fr ; ex:scientificName "Pinus halepensis" ;
+    ex:hasStatus ex:LC ; ex:livesIn ex:Forest ; ex:occursIn ex:Boukornine, ex:Chambi .
+ex:ChenelLiege a ex:Tree ; rdfs:label "Chêne-liège"@fr ; ex:scientificName "Quercus suber" ;
+    ex:hasStatus ex:LC ; ex:livesIn ex:Forest ; ex:threatenedBy ex:ClimateChange ; ex:occursIn ex:Feija .
+ex:ChenZeen a ex:Plant ; rdfs:label "Chêne zéen"@fr ; ex:scientificName "Quercus canariensis" ;
+    ex:hasStatus ex:LC ; ex:livesIn ex:Forest ; ex:occursIn ex:Feija .
+ex:AcaciaRaddiana a ex:Tree ; rdfs:label "Acacia raddiana"@fr ; ex:scientificName "Acacia tortilis subsp. raddiana" ;
+    ex:hasStatus ex:LC ; ex:livesIn ex:AridSteppe ;
+    ex:threatenedBy ex:Overgrazing, ex:ClimateChange ; ex:occursIn ex:BouHedma .
+ex:GenevrierPhenicie a ex:Tree ; rdfs:label "Genévrier de Phénicie"@fr ; ex:scientificName "Juniperus phoenicea" ;
+    ex:hasStatus ex:LC ; ex:livesIn ex:Mountain ; ex:occursIn ex:Chambi .
+ex:Posidonie a ex:Plant ; rdfs:label "Posidonie"@fr ; ex:scientificName "Posidonia oceanica" ;
+    ex:hasStatus ex:LC ; ex:livesIn ex:Marine ; ex:threatenedBy ex:Pollution ; ex:occursIn ex:IlesKuriat .

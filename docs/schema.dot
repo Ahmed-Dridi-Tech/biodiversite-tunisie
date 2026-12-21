@@ -1,0 +1,43 @@
+// Schéma RDFS (rendu : dot -Tpng -Gdpi=130 schema.dot -o schema.png)
+// Flèche creuse bleue = rdfs:subClassOf ; flèche pleine = propriété (domaine -> portée) ; tirets = sous-propriété.
+digraph biodiv {
+  rankdir=TB; nodesep=0.3; ranksep=0.75; pad=0.2;
+  fontname="Arial"; fontsize=20;
+  node [shape=box, style="rounded,filled", fillcolor="#EAF4EA", color="#2E7D32", fontname="Arial", fontsize=20, margin="0.15,0.08"];
+  edge [fontname="Arial", fontsize=18, color="#333333"];
+
+  // Taxonomie
+  Species [label="Species\n(scientificName)", fillcolor="#C8E6C9"];
+  Animal; Plant; Mammal; Bird; Reptile; Tree;
+  Threatened [label="ThreatenedSpecies"];
+  edge [color="#1565C0", arrowhead=empty];
+  Animal -> Species; Plant -> Species; Threatened -> Species;
+  Mammal -> Animal; Bird -> Animal; Reptile -> Animal; Tree -> Plant;
+
+  // Lieux
+  node [fillcolor="#E3F2FD", color="#1565C0"];
+  Place; Governorate; Region;
+  Area [label="ProtectedArea\n(areaHa, geo:lat, geo:long)", fillcolor="#BBDEFB"];
+  NationalPark; NatureReserve; RamsarSite;
+  edge [color="#1565C0", arrowhead=empty];
+  Governorate -> Place; Region -> Place; Area -> Place;
+  NationalPark -> Area; NatureReserve -> Area; RamsarSite -> Area;
+
+  // Autres classes
+  node [fillcolor="#FFF3E0", color="#E65100"];
+  Status [label="ConservationStatus\n(iucnCode)"]; Habitat; Threat;
+  Org [label="Organization"]; Foaf [label="foaf:Organization", fillcolor="#F3E5F5", color="#6A1B9A"];
+  Org -> Foaf [color="#1565C0", arrowhead=empty];
+
+  // Propriétés
+  edge [color="#333333", arrowhead=normal];
+  Species -> Area [label="occursIn"];
+  Species -> Area [label="breedsIn, wintersIn\nsous-propriétés de occursIn", style=dashed];
+  Species -> Status [label="hasStatus"];
+  Species -> Habitat [label="livesIn"];
+  Species -> Threat [label="threatenedBy"];
+  Area -> Governorate [label="locatedIn"];
+  Area -> Habitat [label="hasHabitat"];
+  Area -> Org [label="managedBy"];
+  Place -> Place [label="partOf"];
+}
