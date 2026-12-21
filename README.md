@@ -6,7 +6,9 @@ Binôme BDBI3 / BDIA3 (Polytech Intl). RDF, RDFS, SPARQL, inférence « maison �
 
 Un petit graphe de connaissances sur la biodiversité tunisienne : **30 espèces** (mammifères, oiseaux, reptiles, flore) avec leur statut UICN, **10 aires protégées** (parcs nationaux, sites Ramsar, réserve), **11 gouvernorats**, 6 régions, 7 habitats, 6 menaces. Le graphe brut compte **461 triplets** ; après inférence **600** (+139). Les statuts UICN ont été vérifiés le 21/12/2026 (voir section 12).
 
-**Déclaration d'usage de l'IA** : le code a été généré avec l'aide de Claude Code (IA générative), puis relu et testé. Il est volontairement simple et commenté. Chaque membre du binôme doit pouvoir expliquer chaque fichier.
+## Usage de l'IA générative
+
+Une IA générative a été utilisée comme assistant pour la conception, le code et la documentation. Nous avons relu, testé et compris chaque partie du projet et pouvons l'expliquer.
 
 ## 2. Structure
 
@@ -72,7 +74,7 @@ Ouvrir **http://127.0.0.1:5000/** après `python app.py`. Tout fonctionne **hors
 - **Aires protégées** : carte schématique (marqueurs issus de `geo:lat` / `geo:long`, taille = nombre d'espèces, détail et lien « Voir les espèces » au clic) et tableau des espèces par aire et gouvernorat. Sans inférence la liste est vide : aucune aire n'est typée `ex:ProtectedArea` dans le RDF brut.
 - **Explorateur SPARQL** : liste des requêtes préparées (titre et question lus dans les commentaires des `.rq`), texte de la requête, bouton Exécuter, comptages « sans / avec inférence » et tableau de résultats avec choix du mode affiché. La requête qui change le plus (★) est Q3. **Seules les requêtes préparées sont exécutables** : le navigateur n'envoie jamais de SPARQL.
 - **Inférence** : les 5 règles (explication, exemple réel, triplets ajoutés) et un graphique en barres « sans / avec » dessiné en CSS (barre hachurée = sans, pleine = avec, valeurs aussi en chiffres).
-- Pied de page : « Données d'exemple à vérifier (UICN, sources) » et déclaration d'usage de l'IA.
+- Pied de page : « Données d'exemple à vérifier (UICN, sources) » et renvoi vers la section « Usage de l'IA générative » du README.
 
 Limite assumée : le contour de la carte est schématique et approximatif (pas de fond de carte pour rester hors ligne).
 
