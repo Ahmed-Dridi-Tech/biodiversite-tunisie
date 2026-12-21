@@ -46,22 +46,43 @@ def copy_graph(g):
     return c
 
 
-def apply_rule(g, name):
-    """Applique une règle une fois ; retourne le nombre de nouveaux triplets."""
-    before = len(g)
+# Explication et exemple réel (tiré de data.ttl) de chaque règle, affichés dans l'interface web.
+RULE_DOCS = {
+    "R1": ("Une sous-propriété implique sa propriété parente.",
+           "SarcelleMarbree wintersIn Ichkeul", "SarcelleMarbree occursIn Ichkeul"),
+    "R2": ("Le domaine d'une propriété donne le type du sujet.",
+           "Fennec hasStatus LC", "Fennec a Species"),
+    "R3": ("La portée d'une propriété donne le type de l'objet.",
+           "Chambi locatedIn Kasserine", "Kasserine a Governorate"),
+    "R4": ("Une instance d'une classe est aussi instance de ses classes parentes.",
+           "Addax a Mammal", "Addax a Animal"),
+    "R5": ("Règle personnalisée : statut UICN CR, EN ou VU = espèce menacée.",
+           "Addax hasStatus CR", "Addax a ThreatenedSpecies"),
+}
+
+
+def apply_rule(g, name, prov=None):
+    """Applique une règle une fois ; retourne le nombre de nouveaux triplets.
+    Si prov (dict) est fourni, on y note quelle règle a produit chaque nouveau triplet."""
+    before = set(g) if prov is not None else None
+    n0 = len(g)
     g.update(PREFIXES + RULES[name])
-    return len(g) - before
+    if prov is not None:
+        for t in set(g) - before:
+            prov.setdefault(t, name)
+    return len(g) - n0
 
 
-def infer(raw, rules=None):
-    """Applique les règles en boucle jusqu'au point fixe. Retourne (graphe_inféré, {règle: nb ajoutés})."""
+def infer(raw, rules=None, prov=None):
+    """Applique les règles en boucle jusqu'au point fixe. Retourne (graphe_inféré, {règle: nb ajoutés}).
+    prov (optionnel) reçoit {triplet: nom de la première règle qui l'a produit}."""
     g = copy_graph(raw)
     added = {r: 0 for r in (rules or RULES)}
     changed = True
     while changed:                      # on recommence tant qu'une règle produit du nouveau
         changed = False
         for r in added:
-            n = apply_rule(g, r)
+            n = apply_rule(g, r, prov)
             added[r] += n
             changed = changed or n > 0
     return g, added
@@ -125,4 +146,6 @@ def write_outputs():
 
 
 if __name__ == "__main__":
+    import sys
+    sys.stdout.reconfigure(encoding="utf-8")
     write_outputs()

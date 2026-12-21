@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Biodiversité de la Tunisie : web sémantique</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header>
+  <div>
+    <h1>Biodiversité et aires protégées de Tunisie</h1>
+    <p class="sub">Graphe de connaissances RDF · RDFS · SPARQL</p>
+  </div>
+  <!-- Interrupteur d'inférence : change ?inference= pour TOUTES les requêtes de la page -->
+  <label class="switch" for="inf">
+    <input type="checkbox" id="inf" role="switch" checked>
+    <span class="track" aria-hidden="true"><span class="thumb"></span></span>
+    <span>Inférence RDFS : <strong id="inf-text">activée</strong></span>
+  </label>
+</header>
+
+<nav aria-label="Sections">
+  <div role="tablist" id="tabs">
+    <button role="tab" id="t-especes" aria-controls="tab-especes" data-tab="especes">Espèces</button>
+    <button role="tab" id="t-aires" aria-controls="tab-aires" data-tab="aires">Aires protégées</button>
+    <button role="tab" id="t-sparql" aria-controls="tab-sparql" data-tab="sparql">Explorateur SPARQL</button>
+    <button role="tab" id="t-inference" aria-controls="tab-inference" data-tab="inference">Inférence</button>
+  </div>
+</nav>
+
+<div id="banner" role="alert" hidden></div>
+
+<main id="main">
+  <!-- 1. Espèces -->
+  <section id="tab-especes" role="tabpanel" aria-labelledby="t-especes">
+    <h2>Espèces</h2>
+    <form id="filters" class="filters" role="search" aria-label="Filtres des espèces">
+      <div><label for="f-q">Recherche par nom</label><input id="f-q" type="search" autocomplete="off"></div>
+      <div><label for="f-group">Groupe</label><select id="f-group"></select></div>
+      <div><label for="f-status">Statut UICN</label><select id="f-status"></select></div>
+      <div><label for="f-area">Aire protégée</label><select id="f-area"></select></div>
+      <div><label for="f-gov">Gouvernorat</label><select id="f-gov"></select></div>
+      <div><button type="reset" id="f-reset">Réinitialiser</button></div>
+    </form>
+    <div id="count" aria-live="polite"></div>
+    <div id="cards" class="cards"></div>
+  </section>
+
+  <!-- 4. Aires protégées -->
+  <section id="tab-aires" role="tabpanel" aria-labelledby="t-aires" hidden>
+    <h2>Aires protégées</h2>
+    <div id="areas-msg" aria-live="polite"></div>
+    <div class="map-wrap">
+      <figure>
+        <svg id="map" viewBox="0 0 440 520" role="group" aria-label="Carte schématique de la Tunisie avec les aires protégées"></svg>
+        <figcaption>Extrait nord et centre, contour schématique approximatif (sans fond de carte : fonctionne hors ligne). Taille du cercle : nombre d'espèces.</figcaption>
+      </figure>
+      <div id="area-info" class="card" tabindex="-1"><p class="muted">Choisissez une aire sur la carte (clic ou touche Entrée) pour voir ses détails.</p></div>
+    </div>
+    <div class="table-wrap"><table id="areas-table">
+      <caption>Espèces recensées par aire protégée</caption>
+      <thead><tr><th scope="col">Aire</th><th scope="col">Type</th><th scope="col">Gouvernorat</th><th scope="col">Espèces</th><th scope="col">Actions</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </section>
+
+  <!-- 5. Explorateur SPARQL -->
+  <section id="tab-sparql" role="tabpanel" aria-labelledby="t-sparql" hidden>
+    <h2>Explorateur SPARQL</h2>
+    <p>Seules les requêtes préparées (dossier <code>queries/</code>) peuvent être exécutées : le navigateur n'envoie jamais de SPARQL libre. ★ = requête dont le résultat change le plus avec l'inférence.</p>
+    <div class="filters">
+      <div><label for="q-select">Requête préparée</label><select id="q-select"></select></div>
+    </div>
+    <div id="q-info"></div>
+    <pre id="q-text" tabindex="0" aria-label="Texte de la requête SPARQL"></pre>
+    <div class="row">
+      <button id="q-run" type="button" class="primary">Exécuter</button>
+      <fieldset class="view"><legend>Voir les résultats</legend>
+        <label><input type="radio" name="view" value="false"> sans inférence</label>
+        <label><input type="radio" name="view" value="true" checked> avec inférence</label>
+      </fieldset>
+    </div>
+    <div id="q-result" aria-live="polite"></div>
+  </section>
+
+  <!-- 6. Inférence -->
+  <section id="tab-inference" role="tabpanel" aria-labelledby="t-inference" hidden>
+    <h2>Inférence RDFS</h2>
+    <p id="inf-summary"></p>
+    <h3>Les 5 règles</h3>
+    <div id="rules" class="cards"></div>
+    <h3>Résultats des 11 requêtes : sans / avec inférence</h3>
+    <p class="muted">Barre hachurée = sans inférence, barre pleine = avec inférence (les valeurs sont aussi écrites en chiffres).</p>
+    <div id="chart"></div>
+  </section>
+</main>
+
+<!-- 3. Fiche d'une entité (panneau latéral) -->
+<aside id="panel" role="dialog" aria-labelledby="panel-title" tabindex="-1" hidden>
+  <div class="panel-head">
+    <h2 id="panel-title">Fiche</h2>
+    <button type="button" id="panel-close">Fermer</button>
+  </div>
+  <div id="panel-body"></div>
+</aside>
+
+<!-- 7. Pied de page -->
+<footer>
+  <p>Données d'exemple à vérifier (UICN, sources).</p>
+  <p>Déclaration d'usage de l'IA : le code a été généré avec l'aide de Claude Code (IA générative), puis relu, testé et expliqué par le binôme.</p>
+</footer>
+<script src="/static/app.js"></script>
+</body>
+</html>

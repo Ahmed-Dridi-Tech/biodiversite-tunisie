@@ -19,8 +19,10 @@ Un petit graphe de connaissances sur la biodiversité tunisienne : **30 espèces
 | `inference.py` | `load_raw()`, `infer()`, `per_rule_alone()`, rapport |
 | `docs/inference_report.md` | Comparatif sans / avec inférence (généré) |
 | `docs/schema.dot / .png / .svg` | Schéma graphique (Graphviz) |
-| `app.py` | API REST Flask (8 endpoints GET) |
-| `test_api.py` | Tests de tous les endpoints et de toutes les erreurs (35 cas) |
+| `app.py` | Application Flask : sert l'interface (`/`) et l'API REST (`/api/...`, 13 endpoints GET) |
+| `static/index.html`, `style.css`, `app.js` | Interface web (HTML/CSS/JS simples, sans bibliothèque, sans Internet) |
+| `ui_screenshots.py` | Test réel de l'interface avec un navigateur sans fenêtre (optionnel) ; images dans `docs/screens/` |
+| `test_api.py` | Tests de tous les endpoints, des fichiers statiques et de toutes les erreurs (72 cas) |
 | `make_slides.py` → `slides.pptx` | 5 diapositives en français, avec notes |
 
 ## 3. Lancer le projet
@@ -28,10 +30,12 @@ Un petit graphe de connaissances sur la biodiversité tunisienne : **30 espèces
 ```bash
 pip install -r requirements.txt
 python inference.py     # écrit rdf/inferred.ttl et docs/inference_report.md
-python test_api.py      # 35 tests, doit finir par SUCCES
-python app.py           # http://127.0.0.1:5000/api
+python test_api.py      # 72 tests, doit finir par SUCCES
+python app.py           # interface : http://127.0.0.1:5000/   API : http://127.0.0.1:5000/api
 python make_slides.py   # (re)génère slides.pptx
 ```
+Test visuel de l'interface (optionnel, serveur lancé) : `pip install playwright` puis `python ui_screenshots.py` (utilise Edge ou Chrome installé).
+
 Le schéma se régénère avec Graphviz : `dot -Tpng -Gdpi=100 docs/schema.dot -o docs/schema.png` (idem `-Tsvg`).
 
 ## 4. Le schéma expliqué
@@ -58,42 +62,63 @@ Implémentées à la main en SPARQL UPDATE dans `inference.py` (aucun raisonneur
 
 Extrait (sans → avec) : Q3 animaux 0 → 15 ; Q4 aires 0 → 10 ; Q5 aires à ≥ 3 espèces 4 → 5 ; Q8 multi-jointure 0 → 4 ; Q9 ASK faux → vrai ; Q10 CONSTRUCT 0 → 11 ; Q11 menacées sans aire 10 → 6.
 
-## 6. API REST
+## 6. Interface web
+
+Ouvrir **http://127.0.0.1:5000/** après `python app.py`. Tout fonctionne **hors ligne** (polices système, carte dessinée en SVG, aucune bibliothèque). Une seule page avec quatre onglets, utilisable au clavier (flèches entre onglets, Échap pour fermer la fiche).
+
+- **Interrupteur « Inférence RDFS : activée / désactivée »** (toujours visible en haut) : change `?inference=` de toutes les requêtes de la page. Le compteur affiche les deux modes côte à côte, par exemple « 15 avec inférence · 0 sans inférence ».
+- **Espèces** : recherche par nom, filtres groupe, statut UICN, aire et gouvernorat (listes remplies par `/api/meta`). Cartes avec nom, nom scientifique, badge de statut (couleur **et** texte, palette Okabe-Ito adaptée au daltonisme), groupe et aires.
+- **Fiche d'une entité** (panneau latéral, clic sur une carte ou une aire) : types et tous les triplets de l'entité, chacun marqué **explicite** ou **inféré · R1…R5** (première règle qui l'a produit), calculé côté serveur en comparant le graphe brut et le graphe inféré.
+- **Aires protégées** : carte schématique (marqueurs issus de `geo:lat` / `geo:long`, taille = nombre d'espèces, détail et lien « Voir les espèces » au clic) et tableau des espèces par aire et gouvernorat. Sans inférence la liste est vide : aucune aire n'est typée `ex:ProtectedArea` dans le RDF brut.
+- **Explorateur SPARQL** : liste des requêtes préparées (titre et question lus dans les commentaires des `.rq`), texte de la requête, bouton Exécuter, comptages « sans / avec inférence » et tableau de résultats avec choix du mode affiché. La requête qui change le plus (★) est Q3. **Seules les requêtes préparées sont exécutables** : le navigateur n'envoie jamais de SPARQL.
+- **Inférence** : les 5 règles (explication, exemple réel, triplets ajoutés) et un graphique en barres « sans / avec » dessiné en CSS (barre hachurée = sans, pleine = avec, valeurs aussi en chiffres).
+- Pied de page : « Données d'exemple à vérifier (UICN, sources) » et déclaration d'usage de l'IA.
+
+Limite assumée : le contour de la carte est schématique et approximatif (pas de fond de carte pour rester hors ligne).
+
+## 7. API REST
 
 Tous les endpoints sont en GET, renvoient du JSON (clés triées) et acceptent `?inference=true|false` (défaut : `true`).
 
 | Endpoint | Paramètres | Contenu |
 |---|---|---|
+| `/` | | l'interface web |
 | `/api` | | liste des endpoints |
-| `/api/species` | `group`, `status` (CR/EN/VU/NT/LC), `area`, `governorate` | espèces filtrées |
-| `/api/entities/<id>` | | fiche : types, propriétés, liens entrants |
-| `/api/areas` | `governorate` | aires protégées + nombre d'espèces |
+| `/api/meta` | | options des filtres et compteurs |
+| `/api/species` | `group`, `status` (CR/EN/VU/NT/LC), `area`, `governorate` | espèces filtrées (groupe, statut, aires) |
+| `/api/entities/<id>` | | fiche : types, propriétés, liens entrants, `triples` marqués `explicit` / `inferred` + règle |
+| `/api/areas` | `governorate` | aires : lat, long, type, gouvernorats, nombre d'espèces |
 | `/api/species-by-status` | | espèces regroupées par statut UICN |
 | `/api/governorates/threatened` | | espèces menacées par gouvernorat |
 | `/api/taxonomy` | | classes de la taxonomie + comptages |
+| `/api/queries` | | requêtes préparées : id, titre, question, texte |
+| `/api/queries/<id>/run` | | exécute UNE requête préparée : colonnes, lignes, comptages sans / avec |
+| `/api/rules` | | les 5 règles, exemples, comptages et triplets ajoutés |
 | `/api/inference/compare` | `query` (ex. `q03_animaux`) | comptages sans / avec inférence (compare toujours les deux) |
 
 Erreurs JSON `{"error": {"code": …, "message": …}}` : **400** (paramètre invalide ou inconnu), **404** (identifiant ou route inconnus), **405** (méthode autre que GET), **500** (erreur interne).
 
-## 7. Répartition du travail
+## 8. Répartition du travail
 
 - **Dev A** : schéma RDFS, données, inférence, diagramme.
 - **Dev B** : requêtes SPARQL, API Flask, tests, démo.
 - **Les deux** : diapositives et soutenance (chacun doit savoir expliquer toutes les parties).
 
-## 8. Script de démo (3 minutes)
+## 9. Script de démo (3 minutes)
 
-Lancer `python app.py`, puis ouvrir dans l'ordre :
+Lancer `python app.py`, ouvrir **http://127.0.0.1:5000/**.
 
-1. `http://127.0.0.1:5000/api/species?group=Animal` : **15 animaux** (avec inférence).
-2. `http://127.0.0.1:5000/api/species?group=Animal&inference=false` : **0 résultat**, personne n'est typé `Animal` explicitement.
-3. `http://127.0.0.1:5000/api/entities/Ichkeul` : fiche de l'aire, avec les espèces qui y hivernent ou s'y reproduisent.
-4. `http://127.0.0.1:5000/api/entities/Bizerte` puis `…/Bizerte?inference=false` : le type `Governorate` n'existe qu'après inférence.
-5. `http://127.0.0.1:5000/api/governorates/threatened` : menaces par gouvernorat (Médenine 3, Sidi Bouzid 3, Bizerte 2…).
-6. `http://127.0.0.1:5000/api/inference/compare` : tableau sans / avec pour les 11 requêtes.
-7. **Cas d'erreur** : `http://127.0.0.1:5000/api/entities/Atlantide` donne un 404 JSON ; `…/api/species?status=XX` donne un 400.
+1. **Espèces, inférence activée** : choisir le groupe « Animal » : **15 espèces**, et le compteur indique « 0 sans inférence ».
+2. **Basculer l'interrupteur** (en haut à droite) : l'interface passe à **0 résultat**. Expliquer : personne n'est typé `Animal` explicitement (seulement `Mammal`, `Bird`, `Reptile`).
+3. **Réactiver**, chercher « addax » et ouvrir sa fiche : chaque triplet est **explicite** ou **inféré**, avec la règle (`rdf:type Animal` vient de **R4**, `Species` de **R2**, `ThreatenedSpecies` de **R5**).
+4. **Aires protégées** : carte, clic sur l'Ichkeul (5 espèces), « Voir les espèces de cette aire ». Option : désactiver l'inférence, la liste des aires est vide.
+5. **Explorateur SPARQL** : la requête ★ (Q3) est déjà choisie. Exécuter : « Sans inférence : 0 · Avec inférence : 15 ». Basculer « sans inférence » pour voir le tableau vide.
+6. (Si le temps le permet) onglet **Inférence** : les 5 règles et le graphique sans / avec.
+7. **Cas d'erreur dans le navigateur** : `http://127.0.0.1:5000/api/entities/Atlantide` donne un 404 en JSON.
 
-## 9. Questions du jury
+API (pour le jury technique) : `/api/species?group=Animal` (15) puis `/api/species?group=Animal&inference=false` (0).
+
+## 10. Questions du jury
 
 - **Pourquoi 0 résultat sans inférence ?** Les données ne déclarent que des classes feuilles (`Mammal`, `Bird`…). Pour SPARQL, `?e a ex:Animal` ne cherche que les triplets explicites. La règle R4 déduit `Animal` à partir de `subClassOf`.
 - **Où tourne l'inférence ?** Dans `inference.py`, au démarrage : cinq `INSERT … WHERE` SPARQL UPDATE sur une copie du graphe rdflib en mémoire, répétés jusqu'au point fixe. `app.py` garde deux graphes (brut et inféré) et `?inference` choisit lequel interroger. Pas de triple store externe.
@@ -101,7 +126,7 @@ Lancer `python app.py`, puis ouvrir dans l'ordre :
 - **Limites de RDFS face à OWL ?** RDFS n'a ni disjonction, ni cardinalités, ni équivalences, ni propriétés inverses, symétriques ou transitives, ni classes définies par restriction. `domain` et `range` déduisent des types, ils ne valident rien. Pour « espèce menacée » il nous a fallu une règle personnalisée (R5). Enfin RDFS est en monde ouvert : « aucune aire connue » (Q11) ne veut pas dire « aucune aire ».
 - **Pourquoi `Fennec` n'est-il pas un `Animal` ?** Il n'a pas de classe feuille déclarée : l'inférence en fait une `Species` (domaine de `hasStatus`) mais ne peut pas deviner qu'il est un `Mammal`. C'est pourquoi Q3 donne 15 et non 24.
 
-## 10. Hypothèses et points à vérifier par les étudiants
+## 11. Hypothèses et points à vérifier par les étudiants
 
 **Les données sont un « échantillon à vérifier » :** elles ont été écrites de mémoire, sans recherche web, et aucune source n'a été consultée. Aucune statistique n'a été inventée ; toute valeur douteuse est signalée ci-dessous.
 
@@ -118,4 +143,4 @@ Hypothèses de modélisation :
 - Rattachement des gouvernorats aux six régions de développement.
 - Zembra, les Îles Kuriat, le Chott el Djérid et Chikly n'ont pas de superficie ou de gestionnaire saisis (volontaire : démontre `OPTIONAL`).
 
-Autres décisions : Graphviz a été utilisé en version portable pour le rendu du schéma ; `/api/inference/compare` ignore `?inference` (il compare toujours les deux graphes) ; `slides.pptx` est rendu en images avec PowerPoint pour vérifier l'absence de débordement.
+Autres décisions : le serveur traite les requêtes une par une (verrou) car l'analyseur SPARQL de rdflib n'est pas thread-safe ; le contour de la carte est dessiné à la main (schématique) ; Graphviz a été utilisé en version portable pour le rendu du schéma ; `/api/inference/compare` ignore `?inference` (il compare toujours les deux graphes) ; `slides.pptx` est rendu en images avec PowerPoint pour vérifier l'absence de débordement.

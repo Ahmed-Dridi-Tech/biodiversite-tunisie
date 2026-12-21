@@ -133,23 +133,35 @@ text(s, 0.4, 5.75, 12.5, 1.4, [f"Le graphe passe de {len(raw)} à {len(full)} tr
     "Q3 : 0 résultat sans inférence, car personne n'est typé Animal : R4 fait remonter Mammal, Bird, Reptile.",
     "Q9 (ASK) passe de faux à vrai grâce à R5 et R1. Limite : les espèces sans classe feuille restent de simples Species."], size=18, fill=LIGHT)
 
-# ---------- 5. Web service et répartition ----------
-s = new_slide("Service web REST et répartition",
-    "Notre service Flask expose huit endpoints GET qui exécutent du SPARQL sur le graphe. Tous acceptent ?inference=true ou false. "
-    "Démo : 1) /api/species?group=Animal donne 15 résultats ; 2) la même URL avec ?inference=false en donne 0 ; "
-    "3) /api/entities/Ichkeul montre la fiche d'une aire ; 4) /api/entities/Atlantide renvoie une erreur 404 en JSON. "
-    "Les paramètres sont validés par expression régulière puis liés avec initBindings : aucune injection SPARQL possible. "
-    "Répartition : développeur A, schéma, données, inférence et diagramme ; développeur B, requêtes, API, tests et démo ; "
-    "les deux préparent les diapositives et la soutenance. Le fichier test_api.py teste chaque endpoint et chaque erreur.")
-table(s, 0.4, 1.25, [5.0, 3.0], [["URL (GET)", "Contenu"],
-    ["/api/species?group=Bird&status=EN", "espèces filtrées"], ["/api/entities/Ichkeul", "fiche d'une entité"],
-    ["/api/areas", "aires + nb d'espèces"], ["/api/species-by-status", "espèces par statut UICN"],
-    ["/api/governorates/threatened", "menacées par gouvernorat"], ["/api/taxonomy", "taxonomie avec comptages"],
-    ["/api/inference/compare", "sans / avec inférence"]], size=14, row_h=0.42, mono_cols=(0,))
-text(s, 0.4, 4.9, 8.0, 2.2, [("Démo", True), "1. /api/species?group=Animal : 15 résultats",
-    "2. /api/species?group=Animal&inference=false : 0 résultat", "3. /api/entities/Atlantide : erreur 404 en JSON"], size=18, fill=LIGHT)
-text(s, 8.8, 1.2, 4.3, 5.7, [("Développeur A", True), "Schéma RDFS, données, inférence, diagramme", ("Développeur B", True),
-    "Requêtes SPARQL, API Flask, tests, démo", ("Les deux", True), "Diapositives et soutenance"], size=20)
+# ---------- 5. Interface web, démo et répartition ----------
+from PIL import Image
+SCREENS = BASE / "docs" / "screens"
+def crop(src, box, name):
+    """Découpe une capture d'écran réelle de l'interface (produite par ui_screenshots.py)."""
+    out = SCREENS / name
+    Image.open(SCREENS / src).crop(box).save(out)
+    return str(out)
+img_on = crop("desktop-2-animaux-on.png", (0, 0, 1280, 560), "slide-on.png")
+img_off = crop("desktop-3-animaux-off.png", (0, 0, 1280, 560), "slide-off.png")
+img_fiche = crop("desktop-4b-fiche-inferes.png", (690, 340, 1280, 900), "slide-fiche.png")
+s = new_slide("Interface web et service REST",
+    "Démonstration de trois minutes dans l'interface, sur http://127.0.0.1:5000/. Un : page Espèces, groupe Animal, inférence activée : 15 résultats, et le compteur indique 0 sans inférence. "
+    "Deux : on bascule l'interrupteur en haut à droite : l'interface passe à 0 résultat sans inférence, car personne n'est typé Animal explicitement. "
+    "Trois : on ouvre la fiche de l'Addax : chaque triplet est marqué explicite ou inféré, avec la règle R1 à R5 qui l'a produit. "
+    "Quatre : onglet Aires protégées, carte hors ligne et tableau. Cinq : Explorateur SPARQL, requête Q3, comptages sans et avec inférence. "
+    "Enfin, un cas d'erreur dans le navigateur : /api/entities/Atlantide renvoie un 404 en JSON. "
+    "Le même service expose l'API REST sous /api, avec des paramètres validés et liés par initBindings : aucune injection SPARQL, et le navigateur ne peut exécuter que les requêtes préparées. "
+    "Répartition : développeur A, schéma, données, inférence et diagramme ; développeur B, requêtes, API, interface, tests et démo ; les deux préparent les diapositives et la soutenance.")
+text(s, 0.4, 1.12, 6.1, 0.4, ["Groupe Animal, inférence activée : 15 résultats"], size=15, bold=True, color=GREEN)
+s.shapes.add_picture(img_on, Inches(0.4), Inches(1.5), width=Inches(6.1))
+text(s, 6.85, 1.12, 6.1, 0.4, ["Même filtre, inférence désactivée : 0 résultat"], size=15, bold=True, color=GREEN)
+s.shapes.add_picture(img_off, Inches(6.85), Inches(1.5), width=Inches(6.1))
+text(s, 0.4, 4.25, 2.8, 0.4, ["Fiche : explicite / inféré"], size=15, bold=True, color=GREEN)
+s.shapes.add_picture(img_fiche, Inches(0.4), Inches(4.65), height=Inches(2.7))
+text(s, 3.5, 4.2, 4.6, 3.0, [("Démo en 5 clics", True), "1. Espèces, groupe Animal : 15", "2. Interrupteur : 0 sans inférence", "3. Fiche de l'Addax : inféré · R4",
+    "4. Aires protégées : carte hors ligne", "5. SPARQL Q3 : 0 contre 15", "Erreur : /api/entities/Atlantide (404 JSON)"], size=16, gap=3)
+text(s, 8.4, 4.2, 4.5, 3.0, [("Répartition", True), "Dev A : schéma RDFS, données, inférence, diagramme", "Dev B : requêtes, API, interface, tests, démo",
+    "Les deux : diapositives et soutenance"], size=16, fill=LIGHT, gap=4)
 
 prs.save(BASE / "slides.pptx")
 print("slides.pptx écrit")
